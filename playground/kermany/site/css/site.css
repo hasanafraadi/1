@@ -821,7 +821,7 @@ html[dir="ltr"] .contact-links a:hover {
   margin: 0;
   font-family: var(--mono);
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--ink-dim);
 }
 
