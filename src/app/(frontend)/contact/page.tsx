@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { getContactHref } from '@/utilities/contactHref'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import React from 'react'
 
@@ -8,6 +9,7 @@ export const revalidate = 600
 
 export default async function ContactPage() {
   const settings = await getCachedGlobal('site-settings', 1)()
+  const contactHref = settings?.contactLine ? getContactHref(settings.contactLine) : null
 
   return (
     <div className="pt-24 pb-24">
@@ -18,9 +20,13 @@ export default async function ContactPage() {
         </div>
         {settings?.contactLine ? (
           <p className="text-xl">
-            <a className="underline" href={`mailto:${settings.contactLine}`}>
-              {settings.contactLine}
-            </a>
+            {contactHref ? (
+              <a className="underline" href={contactHref}>
+                {settings.contactLine}
+              </a>
+            ) : (
+              settings.contactLine
+            )}
           </p>
         ) : (
           <p className="text-muted-foreground">Set a contact line in Site Settings.</p>

@@ -35,7 +35,8 @@ export const SiteSettings: GlobalConfig = {
       name: 'contactLine',
       type: 'text',
       admin: {
-        description: 'Email address or short contact line shown on About and Contact.',
+        description:
+          'Shown on About and Contact. Email addresses and http(s) URLs become links; other text is shown as plain text.',
       },
     },
     {

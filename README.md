@@ -11,11 +11,17 @@ Two personal sites from one Payload app. See `spec.md` and `plan.md`.
 
 ## Local setup
 
-1. Start Postgres and create a database.
-2. Copy env file and set secrets:
+1. Copy env file and set secrets:
 
 ```bash
 cp .env.example .env
+```
+
+2. Start Postgres (local install or Docker):
+
+```bash
+docker compose up -d postgres
+# or use your own Postgres and set DATABASE_URL in .env
 ```
 
 3. Install and run:
@@ -26,3 +32,5 @@ pnpm dev
 ```
 
 Open http://localhost:3000 for the site and http://localhost:3000/admin for the admin.
+
+`docker compose up` also starts the app with Postgres. The compose file uses pnpm and PostgreSQL.

@@ -37,8 +37,13 @@ export const AdminBar: React.FC<{
   const { adminBarProps } = props || {}
   const segments = useSelectedLayoutSegments()
   const [show, setShow] = useState(false)
+  const firstSegment = segments?.[0]
   const collection = (
-    collectionLabels[segments?.[1] as keyof typeof collectionLabels] ? segments[1] : 'pages'
+    firstSegment === 'work'
+      ? 'projects'
+      : collectionLabels[firstSegment as keyof typeof collectionLabels]
+        ? firstSegment
+        : 'pages'
   ) as keyof typeof collectionLabels
   const router = useRouter()
 

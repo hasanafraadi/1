@@ -18,17 +18,21 @@ export const revalidateProject: CollectionAfterChangeHook<Project> = ({
       revalidatePath('/work')
       revalidatePath('/')
       revalidateTag('projects-sitemap', 'max')
+      revalidateTag('pages-sitemap', 'max')
     }
 
-    if (previousDoc?._status === 'published' && doc._status !== 'published') {
-      const oldPath = `/work/${previousDoc.slug}`
+    if (previousDoc?._status === 'published') {
+      if (doc._status !== 'published' || previousDoc.slug !== doc.slug) {
+        const oldPath = `/work/${previousDoc.slug}`
 
-      payload.logger.info(`Revalidating old project at path: ${oldPath}`)
+        payload.logger.info(`Revalidating old project at path: ${oldPath}`)
 
-      revalidatePath(oldPath)
-      revalidatePath('/work')
-      revalidatePath('/')
-      revalidateTag('projects-sitemap', 'max')
+        revalidatePath(oldPath)
+        revalidatePath('/work')
+        revalidatePath('/')
+        revalidateTag('projects-sitemap', 'max')
+        revalidateTag('pages-sitemap', 'max')
+      }
     }
   }
 
@@ -43,6 +47,7 @@ export const revalidateDelete: CollectionAfterDeleteHook<Project> = ({ doc, req:
     revalidatePath('/work')
     revalidatePath('/')
     revalidateTag('projects-sitemap', 'max')
+    revalidateTag('pages-sitemap', 'max')
   }
 
   return doc

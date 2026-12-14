@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import RichText from '@/components/RichText'
+import { getContactHref } from '@/utilities/contactHref'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import React from 'react'
 
@@ -9,6 +10,7 @@ export const revalidate = 600
 
 export default async function AboutPage() {
   const settings = await getCachedGlobal('site-settings', 1)()
+  const contactHref = settings?.contactLine ? getContactHref(settings.contactLine) : null
 
   return (
     <div className="pt-24 pb-24">
@@ -20,9 +22,13 @@ export default async function AboutPage() {
         {settings?.shortBio ? <RichText data={settings.shortBio} enableGutter={false} /> : null}
         {settings?.contactLine ? (
           <p className="mt-10">
-            <a className="underline" href={`mailto:${settings.contactLine}`}>
-              {settings.contactLine}
-            </a>
+            {contactHref ? (
+              <a className="underline" href={contactHref}>
+                {settings.contactLine}
+              </a>
+            ) : (
+              settings.contactLine
+            )}
           </p>
         ) : (
           <p className="mt-10 text-muted-foreground">Add a short bio and contact line in Site Settings.</p>

@@ -14,8 +14,9 @@ export default async function WorkPage() {
   const projects = await payload.find({
     collection: 'projects',
     depth: 1,
-    limit: 100,
+    limit: 1000,
     overrideAccess: false,
+    pagination: false,
     sort: 'order',
     where: {
       _status: {
