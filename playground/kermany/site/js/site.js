@@ -31,19 +31,19 @@ const copy = {
     'prev': 'قبلی',
     'story': 'داستان طرح',
     'palette': 'پالت رنگ',
-    'p.pakia.title': 'پاکیا',
-    'p.pakia.meta': 'برندینگ و هویت بصری · صابون کودک',
+    'p.pakia.title': 'پاکیما',
+    'p.pakia.meta': 'برندینگ و هویت بصری · صابون بچه',
     'p.pakia.tag': 'به پاکی بوسه مامان',
     'p.pakia.body':
-      'در ورکشاپ برندینگ و هویت بصری تلاقی، صابون بچه فیروز از جوهره برند و نیمینگ تا تکمیل هویت بصری در سه جلسه بازطراحی شد؛ نتیجه شد صابون بچه پاکیا.',
+      'در ورکشاپ برندینگ و هویت بصری تلاقی، صابون بچه فیروز از جوهره برند و نیمینگ تا تکمیل هویت بصری در سه جلسه بازطراحی شد؛ نتیجه شد صابون بچه پاکیما.',
     'p.zhoana.title': 'ژوانا',
-    'p.zhoana.meta': 'لوگو و هویت · گلخانه و کافه',
+    'p.zhoana.meta': 'لوگو و هویت · گالری و گلخانه',
     'p.zhoana.body':
       'ژوانا گلخانه گیاهان تزئینی و ساختمانی است که با ساخت برندی قوی زنده شد. تفاوتش با گل‌فروشی‌های شهر این است که می‌توانید در فضای گلخانه، در کافه ژوانا قهوه بنوشید و کار کنید.',
     'p.vanil.title': 'وانیل',
-    'p.vanil.meta': 'لوگو و هویت · شیرینی خانگی',
+    'p.vanil.meta': 'هویت بصری و بسته‌بندی · شکلات دبی',
     'p.vanil.body':
-      'کسب‌وکار تولید شیرینی‌جات خانگی وانیل برای تمایز در بازار به لوگو و هویت بصری نیاز داشت. لوگوی تصویری از حرف «و» و فرم کیک ساخته شد تا نام برند در ذهن بماند.',
+      'وانیل برای تمایز در بازار به لوگو و هویت بصری نیاز داشت. لوگوی تصویری از حرف «و» و فرم کیک ساخته شد؛ هویت روی بسته‌بندی شکلات دبی، پترن و فریم‌های محصول هم ادامه پیدا کرد.',
     'p.selma.title': 'سَلما',
     'p.selma.meta': 'هویت بصری · سلامت زنان',
     'p.selma.tag': 'تعادل هورمون‌ها، تعادل زندگی',
@@ -105,28 +105,28 @@ const copy = {
     'prev': 'Prev',
     'story': 'Design story',
     'palette': 'Color palette',
-    'p.pakia.title': 'Pakia',
+    'p.pakia.title': 'Pakima',
     'p.pakia.meta': 'Branding & identity · baby soap',
     'p.pakia.tag': 'As pure as a mother’s kiss',
     'p.pakia.body':
-      'In a branding workshop, Firooz baby soap was reworked from brand essence and naming through a complete visual identity across three sessions — becoming Pakia.',
+      'In a branding workshop, Firooz baby soap was reworked from brand essence and naming through a complete visual identity across three sessions — becoming Pakima.',
     'p.zhoana.title': 'Zhoana',
     'p.zhoana.meta': 'Logo & identity · greenhouse café',
     'p.zhoana.body':
       'Zhoana is an ornamental plant greenhouse that came alive through a stronger brand. Beyond flowers, you can work and drink coffee in its greenhouse café.',
     'p.vanil.title': 'Vanil',
-    'p.vanil.meta': 'Logo & identity · home sweets',
+    'p.vanil.meta': 'Identity & packaging · Dubai chocolate',
     'p.vanil.body':
-      'Vanil needed a logo and identity to stand out. The pictorial mark grew from the letter «و» and a cake form so the name sticks quickly.',
+      'Vanil needed a bold identity for Dubai chocolate packaging — logo, patterns, and playful product frames that stand out on shelf and feed.',
     'p.selma.title': 'Selma',
     'p.selma.meta': 'Visual identity · women’s health',
     'p.selma.tag': 'Hormone balance, life balance',
     'p.selma.body':
       'Selma is a women’s health specialty brand active in Iran and Iraq. The project also used AI thoughtfully to elevate the brand’s presence.',
-    'p.cabine.title': 'Cabine Design',
+    'p.cabine.title': 'Cabino Design',
     'p.cabine.meta': 'Logo & color · cabinets & interiors',
     'p.cabine.body':
-      'Cabine Design, with a long history in cabinets and interior decoration, refreshed its logo to attract more clients and feel more professional.',
+      'Cabino Design, with a long history in cabinets and interior decoration, refreshed its logo to attract more clients and feel more professional.',
     'p.titi.title': 'Titi & Nini',
     'p.titi.meta': 'Logo & color · kidswear',
     'p.titi.body':
@@ -144,7 +144,7 @@ const copy = {
     'g.s3': 'Sketch 3',
     'g.s4': 'Sketch 4',
     'g.s5': 'Sketch 5',
-    'g.end': 'Close',
+    'g.end': 'Ending',
   },
 }
 
@@ -169,6 +169,7 @@ function applyLang(next) {
   })
   const toggle = document.getElementById('langToggle')
   if (toggle) toggle.textContent = next === 'fa' ? 'EN' : 'فا'
+  delete root.dataset.i18n
 }
 
 function setupReveal() {

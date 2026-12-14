@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    (() => {
+      try {
+        const lang = localStorage.getItem('jim-lang') === 'en' ? 'en' : 'fa';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+      } catch (_) {}
+    })();
+  </script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <title>سَلما — Jim Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,7 +26,7 @@
   <header class="top">
     <a class="brand" href="../index.html"><span class="star" aria-hidden="true"></span><span>Jim Design</span></a>
     <nav class="nav-desktop" aria-label="Primary">
-      <a href="../work/index.html" aria-current="page" data-i18n="nav.work">کارها</a>
+      <a href="../work/index.html" data-i18n="nav.work">کارها</a>
       <a href="../work/iraten.html" data-i18n="nav.iraten">ایراتن</a>
       <a href="../about/index.html" data-i18n="nav.about">درباره</a>
       <a href="../contact/index.html" data-i18n="nav.contact">تماس</a>
@@ -45,8 +55,8 @@
           <div>
             <h2 data-i18n="story">داستان طرح</h2>
             <p class="sub" data-i18n="p.selma.body"></p>
-        <p class="sub" style="color:var(--project-accent);font-family:var(--display);font-weight:700" data-i18n="p.selma.tag"></p><p class="eyebrow" style="margin-top:1.25rem" data-i18n="palette">پالت رنگ</p><div class="swatches"><span class="swatch" title="#7a5ea8"><i style="background:#7a5ea8"></i>#7a5ea8</span><span class="swatch" title="#d9c8f0"><i style="background:#d9c8f0"></i>#d9c8f0</span><span class="swatch" title="#f6f2fb"><i style="background:#f6f2fb"></i>#f6f2fb</span><span class="swatch" title="#2b2140"><i style="background:#2b2140"></i>#2b2140</span></div></div><figure><img src="../assets/projects/selma/mark.jpg" alt="" loading="lazy" /></figure></section><section class="section section-narrow" data-reveal><div class="gallery"><figure><img src="../assets/projects/selma/phone.jpg" alt="" loading="lazy" /></figure><figure><img src="../assets/projects/selma/social.jpg" alt="" loading="lazy" /></figure></div></section>
-  <nav class="section section-narrow pager" data-reveal><a href="./vanil.html">← <span data-i18n="prev">قبلی</span> · <span data-i18n="p.vanil.title"></span></a><a href="./cabine.html"><span data-i18n="next">بعدی</span> · <span data-i18n="p.cabine.title"></span> →</a></nav>
+        <p class="project-tag" data-i18n="p.selma.tag"></p><p class="eyebrow" style="margin-top:1.25rem" data-i18n="palette">پالت رنگ</p><div class="swatches"><span class="swatch" title="#7a5ea8"><i style="background:#7a5ea8"></i>#7a5ea8</span><span class="swatch" title="#d9c8f0"><i style="background:#d9c8f0"></i>#d9c8f0</span><span class="swatch" title="#f6f2fb"><i style="background:#f6f2fb"></i>#f6f2fb</span><span class="swatch" title="#2b2140"><i style="background:#2b2140"></i>#2b2140</span></div></div><figure><img src="../assets/projects/selma/app.jpg" alt="" loading="lazy" /></figure></section><section class="section section-narrow" data-reveal><div class="gallery"><figure><img src="../assets/projects/selma/app.jpg" alt="" loading="lazy" /></figure><figure><img src="../assets/projects/selma/social.jpg" alt="" loading="lazy" /></figure><figure><img src="../assets/projects/selma/palette.jpg" alt="" loading="lazy" /></figure></div></section>
+  <nav class="section section-narrow pager" data-reveal><a href="./zhoana.html"><span class="pager-arrow" aria-hidden="true"></span> <span data-i18n="prev">قبلی</span> · <span data-i18n="p.zhoana.title"></span></a><a href="./vanil.html"><span data-i18n="next">بعدی</span> · <span data-i18n="p.vanil.title"></span> <span class="pager-arrow pager-arrow-next" aria-hidden="true"></span></a></nav>
 </main>
 
   <footer class="foot">

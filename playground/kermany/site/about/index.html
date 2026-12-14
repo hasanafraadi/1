@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    (() => {
+      try {
+        const lang = localStorage.getItem('jim-lang') === 'en' ? 'en' : 'fa';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+      } catch (_) {}
+    })();
+  </script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <title>About — Jim Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />

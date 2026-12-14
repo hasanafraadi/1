@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    (() => {
+      try {
+        const lang = localStorage.getItem('jim-lang') === 'en' ? 'en' : 'fa';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+      } catch (_) {}
+    })();
+  </script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <title>ژوانا — Jim Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,7 +26,7 @@
   <header class="top">
     <a class="brand" href="../index.html"><span class="star" aria-hidden="true"></span><span>Jim Design</span></a>
     <nav class="nav-desktop" aria-label="Primary">
-      <a href="../work/index.html" aria-current="page" data-i18n="nav.work">کارها</a>
+      <a href="../work/index.html" data-i18n="nav.work">کارها</a>
       <a href="../work/iraten.html" data-i18n="nav.iraten">ایراتن</a>
       <a href="../about/index.html" data-i18n="nav.about">درباره</a>
       <a href="../contact/index.html" data-i18n="nav.contact">تماس</a>
@@ -45,8 +55,9 @@
           <div>
             <h2 data-i18n="story">داستان طرح</h2>
             <p class="sub" data-i18n="p.zhoana.body"></p>
-        <p class="eyebrow" style="margin-top:1.25rem" data-i18n="palette">پالت رنگ</p><div class="swatches"><span class="swatch" title="#1f4d38"><i style="background:#1f4d38"></i>#1f4d38</span><span class="swatch" title="#8fb89a"><i style="background:#8fb89a"></i>#8fb89a</span><span class="swatch" title="#f2efe8"><i style="background:#f2efe8"></i>#f2efe8</span><span class="swatch" title="#111"><i style="background:#111"></i>#111</span></div></div><figure><img src="../assets/projects/zhoana/hero.jpg" alt="" loading="lazy" /></figure></section>
-  <nav class="section section-narrow pager" data-reveal><a href="./pakia.html">← <span data-i18n="prev">قبلی</span> · <span data-i18n="p.pakia.title"></span></a><a href="./vanil.html"><span data-i18n="next">بعدی</span> · <span data-i18n="p.vanil.title"></span> →</a></nav>
+        <p class="eyebrow" style="margin-top:1.25rem" data-i18n="palette">پالت رنگ</p><div class="swatches"><span class="swatch" title="#1f4d38"><i style="background:#1f4d38"></i>#1f4d38</span><span class="swatch" title="#8fb89a"><i style="background:#8fb89a"></i>#8fb89a</span><span class="swatch" title="#f2efe8"><i style="background:#f2efe8"></i>#f2efe8</span><span class="swatch" title="#111"><i style="background:#111"></i>#111</span></div></div><figure><img src="../assets/projects/zhoana/store.jpg" alt="" loading="lazy" /></figure></section>
+  <section class="section section-narrow" data-reveal><div class="gallery"><figure><img src="../assets/projects/zhoana/store.jpg" alt="" loading="lazy" /></figure><figure><img src="../assets/projects/zhoana/pattern.jpg" alt="" loading="lazy" /></figure><figure><img src="../assets/projects/zhoana/mark.jpg" alt="" loading="lazy" /></figure></div></section>
+  <nav class="section section-narrow pager" data-reveal><a href="./pakia.html"><span class="pager-arrow" aria-hidden="true"></span> <span data-i18n="prev">قبلی</span> · <span data-i18n="p.pakia.title"></span></a><a href="./selma.html"><span data-i18n="next">بعدی</span> · <span data-i18n="p.selma.title"></span> <span class="pager-arrow pager-arrow-next" aria-hidden="true"></span></a></nav>
 </main>
 
   <footer class="foot">

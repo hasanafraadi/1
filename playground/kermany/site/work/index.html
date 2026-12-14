@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    (() => {
+      try {
+        const lang = localStorage.getItem('jim-lang') === 'en' ? 'en' : 'fa';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+      } catch (_) {}
+    })();
+  </script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <title>Work — Jim Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,57 +55,52 @@
         <a class="work-row" href="./pakia.html">
           <img src="../assets/projects/pakia/hero.jpg" alt="" loading="lazy" />
           <div>
-            <h3 data-i18n="p.pakia.title">پاکیا</h3>
-            <p data-i18n="p.pakia.meta">برندینگ و هویت بصری · صابون کودک</p>
+            <h3 data-i18n="p.pakia.title">پاکیما</h3>
+            <p data-i18n="p.pakia.meta">برندینگ و هویت بصری · صابون بچه</p>
           </div>
-          <span class="arrow" aria-hidden="true">→</span>
+          <span class="arrow" aria-hidden="true"></span>
         </a>
       </li>
-
       <li data-reveal>
         <a class="work-row" href="./zhoana.html">
           <img src="../assets/projects/zhoana/hero.jpg" alt="" loading="lazy" />
           <div>
             <h3 data-i18n="p.zhoana.title">ژوانا</h3>
-            <p data-i18n="p.zhoana.meta">لوگو و هویت · گلخانه و کافه</p>
+            <p data-i18n="p.zhoana.meta">لوگو و هویت · گلخانه و گالری</p>
           </div>
-          <span class="arrow" aria-hidden="true">→</span>
+          <span class="arrow" aria-hidden="true"></span>
         </a>
       </li>
-
-      <li data-reveal>
-        <a class="work-row" href="./vanil.html">
-          <img src="../assets/projects/vanil/hero.jpg" alt="" loading="lazy" />
-          <div>
-            <h3 data-i18n="p.vanil.title">وانیل</h3>
-            <p data-i18n="p.vanil.meta">لوگو و هویت · شیرینی خانگی</p>
-          </div>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-
       <li data-reveal>
         <a class="work-row" href="./selma.html">
           <img src="../assets/projects/selma/hero.jpg" alt="" loading="lazy" />
           <div>
             <h3 data-i18n="p.selma.title">سَلما</h3>
-            <p data-i18n="p.selma.meta">هویت بصری · سلامت زنان</p>
+            <p data-i18n="p.selma.meta">لوگو، اپ و هویت بصری · سلامت زنان</p>
           </div>
-          <span class="arrow" aria-hidden="true">→</span>
+          <span class="arrow" aria-hidden="true"></span>
         </a>
       </li>
-
+      <li data-reveal>
+        <a class="work-row" href="./vanil.html">
+          <img src="../assets/projects/vanil/hero.jpg" alt="" loading="lazy" />
+          <div>
+            <h3 data-i18n="p.vanil.title">وانیل</h3>
+            <p data-i18n="p.vanil.meta">هویت بصری و بسته‌بندی · شکلات دبی</p>
+          </div>
+          <span class="arrow" aria-hidden="true"></span>
+        </a>
+      </li>
       <li data-reveal>
         <a class="work-row" href="./cabine.html">
           <img src="../assets/projects/cabine/hero.jpg" alt="" loading="lazy" />
           <div>
             <h3 data-i18n="p.cabine.title">کابینو دیزاین</h3>
-            <p data-i18n="p.cabine.meta">لوگو و رنگ · کابینت</p>
+            <p data-i18n="p.cabine.meta">لوگو و رنگ · کابینت و دکوراسیون</p>
           </div>
-          <span class="arrow" aria-hidden="true">→</span>
+          <span class="arrow" aria-hidden="true"></span>
         </a>
       </li>
-
       <li data-reveal>
         <a class="work-row" href="./titi.html">
           <img src="../assets/projects/titi/hero.jpg" alt="" loading="lazy" />
@@ -103,10 +108,9 @@
             <h3 data-i18n="p.titi.title">تی‌تی و نی‌نی</h3>
             <p data-i18n="p.titi.meta">لوگو و رنگ · پوشاک کودک</p>
           </div>
-          <span class="arrow" aria-hidden="true">→</span>
+          <span class="arrow" aria-hidden="true"></span>
         </a>
       </li>
-
       <li data-reveal>
         <a class="work-row" href="./iraten.html">
           <img src="../assets/iraten/mood.jpg" alt="" loading="lazy" />
@@ -114,10 +118,10 @@
             <h3 data-i18n="p.iraten.title">ایراتن</h3>
             <p data-i18n="p.iraten.meta">هویت بصری · لوگوتایپ</p>
           </div>
-          <span class="arrow" aria-hidden="true">→</span>
+          <span class="arrow" aria-hidden="true"></span>
         </a>
       </li>
-</ul>
+    </ul>
   </section>
 </main>
 

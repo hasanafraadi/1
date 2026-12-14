@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    (() => {
+      try {
+        const lang = localStorage.getItem('jim-lang') === 'en' ? 'en' : 'fa';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+      } catch (_) {}
+    })();
+  </script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <title>وانیل — Jim Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,7 +26,7 @@
   <header class="top">
     <a class="brand" href="../index.html"><span class="star" aria-hidden="true"></span><span>Jim Design</span></a>
     <nav class="nav-desktop" aria-label="Primary">
-      <a href="../work/index.html" aria-current="page" data-i18n="nav.work">کارها</a>
+      <a href="../work/index.html" data-i18n="nav.work">کارها</a>
       <a href="../work/iraten.html" data-i18n="nav.iraten">ایراتن</a>
       <a href="../about/index.html" data-i18n="nav.about">درباره</a>
       <a href="../contact/index.html" data-i18n="nav.contact">تماس</a>
@@ -45,8 +55,8 @@
           <div>
             <h2 data-i18n="story">داستان طرح</h2>
             <p class="sub" data-i18n="p.vanil.body"></p>
-        <p class="eyebrow" style="margin-top:1.25rem" data-i18n="palette">پالت رنگ</p><div class="swatches"><span class="swatch" title="#3b57d8"><i style="background:#3b57d8"></i>#3b57d8</span><span class="swatch" title="#b6f26d"><i style="background:#b6f26d"></i>#b6f26d</span><span class="swatch" title="#f7c6d0"><i style="background:#f7c6d0"></i>#f7c6d0</span><span class="swatch" title="#f5efc8"><i style="background:#f5efc8"></i>#f5efc8</span></div></div><figure><img src="../assets/projects/vanil/mark.jpg" alt="" loading="lazy" /></figure></section><section class="section section-narrow" data-reveal><div class="gallery"><figure><img src="../assets/projects/vanil/pack.jpg" alt="" loading="lazy" /></figure><figure><img src="../assets/projects/vanil/poster.jpg" alt="" loading="lazy" /></figure></div></section>
-  <nav class="section section-narrow pager" data-reveal><a href="./zhoana.html">← <span data-i18n="prev">قبلی</span> · <span data-i18n="p.zhoana.title"></span></a><a href="./selma.html"><span data-i18n="next">بعدی</span> · <span data-i18n="p.selma.title"></span> →</a></nav>
+        <p class="eyebrow" style="margin-top:1.25rem" data-i18n="palette">پالت رنگ</p><div class="swatches"><span class="swatch" title="#3b57d8"><i style="background:#3b57d8"></i>#3b57d8</span><span class="swatch" title="#b6f26d"><i style="background:#b6f26d"></i>#b6f26d</span><span class="swatch" title="#f7c6d0"><i style="background:#f7c6d0"></i>#f7c6d0</span><span class="swatch" title="#f5efc8"><i style="background:#f5efc8"></i>#f5efc8</span></div></div><figure><img src="../assets/projects/vanil/pack.jpg" alt="" loading="lazy" /></figure></section><section class="section section-narrow" data-reveal><div class="gallery"><figure><img src="../assets/projects/vanil/pack.jpg" alt="" loading="lazy" /></figure><figure><img src="../assets/projects/vanil/detail.jpg" alt="" loading="lazy" /></figure><figure><img src="../assets/projects/vanil/pattern.jpg" alt="" loading="lazy" /></figure></div></section>
+  <nav class="section section-narrow pager" data-reveal><a href="./selma.html"><span class="pager-arrow" aria-hidden="true"></span> <span data-i18n="prev">قبلی</span> · <span data-i18n="p.selma.title"></span></a><a href="./cabine.html"><span data-i18n="next">بعدی</span> · <span data-i18n="p.cabine.title"></span> <span class="pager-arrow pager-arrow-next" aria-hidden="true"></span></a></nav>
 </main>
 
   <footer class="foot">

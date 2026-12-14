@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    (() => {
+      try {
+        const lang = localStorage.getItem('jim-lang') === 'en' ? 'en' : 'fa';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+      } catch (_) {}
+    })();
+  </script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <title>ایراتن — Jim Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +66,7 @@
           <h2 data-i18n="p.iraten.title">ایراتن</h2>
           <div class="gallery" style="margin-top:1.25rem">
         <figure><img src="../assets/iraten/cover.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.cover"></figcaption></figure><figure><img src="../assets/iraten/mood.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.mood"></figcaption></figure><figure><img src="../assets/iraten/s1.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.s1"></figcaption></figure><figure><img src="../assets/iraten/s1b.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.s1"></figcaption></figure><figure><img src="../assets/iraten/s1c.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.s1"></figcaption></figure><figure><img src="../assets/iraten/s2.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.s2"></figcaption></figure><figure><img src="../assets/iraten/s2b.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.s2"></figcaption></figure><figure><img src="../assets/iraten/s3.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.s3"></figcaption></figure><figure><img src="../assets/iraten/s3b.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.s3"></figcaption></figure><figure><img src="../assets/iraten/s4.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.s4"></figcaption></figure><figure><img src="../assets/iraten/s4b.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.s4"></figcaption></figure><figure><img src="../assets/iraten/s5.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.s5"></figcaption></figure><figure><img src="../assets/iraten/s5b.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.s5"></figcaption></figure><figure><img src="../assets/iraten/end.jpg" alt="" loading="lazy" /><figcaption data-i18n="g.end"></figcaption></figure></div></section>
-  <nav class="section section-narrow pager" data-reveal><a href="./titi.html">← <span data-i18n="prev">قبلی</span> · <span data-i18n="p.titi.title"></span></a></nav>
+  <nav class="section section-narrow pager" data-reveal><a href="./titi.html"><span class="pager-arrow" aria-hidden="true"></span> <span data-i18n="prev">قبلی</span> · <span data-i18n="p.titi.title"></span></a></nav>
 </main>
 
   <footer class="foot">
