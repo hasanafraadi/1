@@ -14,5 +14,17 @@ export const redirects: NextConfig['redirects'] = async () => {
     source: '/:path((?!ie-incompatible.html$).*)', // all pages except the incompatibility page
   }
 
-  return [internetExplorerRedirect]
+  return [
+    internetExplorerRedirect,
+    {
+      source: '/posts',
+      destination: '/blog',
+      permanent: true,
+    },
+    {
+      source: '/posts/:path*',
+      destination: '/blog/:path*',
+      permanent: true,
+    },
+  ]
 }

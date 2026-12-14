@@ -20,8 +20,8 @@ const collectionLabels = {
     singular: 'Page',
   },
   posts: {
-    plural: 'Posts',
-    singular: 'Post',
+    plural: 'Blog',
+    singular: 'Blog post',
   },
   projects: {
     plural: 'Projects',
