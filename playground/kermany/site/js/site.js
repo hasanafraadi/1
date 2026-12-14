@@ -5,23 +5,32 @@ const copy = {
     'nav.about': 'درباره',
     'nav.contact': 'تماس',
     'nav.menu': 'منو',
+    'nav.close': 'بستن',
     'home.brand': 'جیم دیزاین',
-    'home.name': 'محمد جواد کرمانی',
-    'home.lede': 'طراح لوگو و هویت بصری. مینیمال، امروزی، با اصالت ایرانی — از برندینگ کودک تا فشن پریمیوم.',
+    'home.role': 'طراح لوگو و هویت بصری',
+    'home.name1': 'محمد جواد',
+    'home.name2': 'کرمانی',
+    'home.lede':
+      'مینیمال، امروزی، با اصالت ایرانی — از برندینگ کودک تا فشن پریمیوم.',
     'home.cta': 'دیدن کارها',
-    'home.cta2': 'کیس ایراتن',
+    'home.cta2': 'برای همکاری پیام بدهید',
+    'home.chip': 'Freelance · Logo / Visual Identity',
+    'home.scroll': 'پایین بروید',
     'home.workTitle': 'کارهای منتخب',
-    'home.workSub': 'هویت‌هایی که از داستان برند تا رنگ، تایپ و کاربرد ساخته شده‌اند.',
+    'home.workSub': 'هر پروژه دنیای رنگی خودش را دارد.',
     'home.featEyebrow': 'کیس ویژه',
     'home.featTitle': 'ایراتن',
     'home.featBody': 'پنج اتود لوگوتایپ برای برندی مینیمال، پریمیوم و ایرانی.',
     'home.featCta': 'باز کردن کیس',
+    'home.invite1': 'بریم',
+    'home.invite2': 'همکاری؟',
+    'home.inviteCta': 'تماس',
     'work.title': 'کارها',
-    'work.sub': 'برندینگ و هویت بصری — همه پروژه‌ها از پورتفولیو و کیس ایراتن.',
+    'work.sub': 'برندینگ و هویت بصری — از پورتفولیو تا کیس ایراتن.',
     'about.title': 'درباره',
     'about.body':
       'محمد جواد کرمانی، طراح لوگو و هویت بصری و دانشجوی کارشناسی گرافیک. تمرکزش روی ساخت برندهایی است که هم معاصر باشند و هم ریشه داشته باشند.',
-    'about.note': 'این نسخه وب‌سایت برای ارائه و کار واقعی طراحی شده است.',
+    'about.note': 'Jim Design · ارائه و کار واقعی',
     'contact.title': 'تماس',
     'contact.lede': 'برای پروژه جدید یا همکاری، از این راه‌ها در دسترس هستم.',
     'foot.note': 'Jim Design · هویت بصری',
@@ -78,24 +87,32 @@ const copy = {
     'nav.about': 'About',
     'nav.contact': 'Contact',
     'nav.menu': 'Menu',
+    'nav.close': 'Close',
     'home.brand': 'Jim Design',
-    'home.name': 'Mohammad Javad Kermani',
+    'home.role': 'Logo & visual identity designer',
+    'home.name1': 'Mohammad Javad',
+    'home.name2': 'Kermani',
     'home.lede':
-      'Logo & visual identity designer. Minimal, contemporary, with Iranian character — from kids’ brands to premium fashion.',
+      'Minimal, contemporary, with Iranian character — from kids’ brands to premium fashion.',
     'home.cta': 'See work',
-    'home.cta2': 'Iraten case',
+    'home.cta2': 'Message for collaboration',
+    'home.chip': 'Freelance · Logo / Visual Identity',
+    'home.scroll': 'Scroll',
     'home.workTitle': 'Selected work',
-    'home.workSub': 'Identities built from brand story through color, type, and application.',
+    'home.workSub': 'Each project gets its own colour world.',
     'home.featEyebrow': 'Featured case',
     'home.featTitle': 'Iraten',
     'home.featBody': 'Five logotype studies for a minimal, premium Iranian brand.',
     'home.featCta': 'Open case',
+    'home.invite1': 'Let’s',
+    'home.invite2': 'collaborate?',
+    'home.inviteCta': 'Contact',
     'work.title': 'Work',
-    'work.sub': 'Branding and visual identity — projects from his portfolio and the Iraten case.',
+    'work.sub': 'Branding and visual identity — portfolio projects and the Iraten case.',
     'about.title': 'About',
     'about.body':
       'Mohammad Javad Kermani is a logo and visual identity designer and a bachelor of graphic design student. He builds brands that feel contemporary and rooted.',
-    'about.note': 'This website is built for real presentation and client work.',
+    'about.note': 'Jim Design · real presentation work',
     'contact.title': 'Contact',
     'contact.lede': 'For a new project or collaboration, reach me here.',
     'foot.note': 'Jim Design · visual identity',
@@ -111,7 +128,7 @@ const copy = {
     'p.pakia.body':
       'In a branding workshop, Firooz baby soap was reworked from brand essence and naming through a complete visual identity across three sessions — becoming Pakima.',
     'p.zhoana.title': 'Zhoana',
-    'p.zhoana.meta': 'Logo & identity · greenhouse café',
+    'p.zhoana.meta': 'Logo & identity · gallery & greenhouse',
     'p.zhoana.body':
       'Zhoana is an ornamental plant greenhouse that came alive through a stronger brand. Beyond flowers, you can work and drink coffee in its greenhouse café.',
     'p.vanil.title': 'Vanil',
@@ -119,7 +136,7 @@ const copy = {
     'p.vanil.body':
       'Vanil needed a bold identity for Dubai chocolate packaging — logo, patterns, and playful product frames that stand out on shelf and feed.',
     'p.selma.title': 'Selma',
-    'p.selma.meta': 'Visual identity · women’s health',
+    'p.selma.meta': 'Logo, app & identity · women’s health',
     'p.selma.tag': 'Hormone balance, life balance',
     'p.selma.body':
       'Selma is a women’s health specialty brand active in Iran and Iraq. The project also used AI thoughtfully to elevate the brand’s presence.',
@@ -176,8 +193,11 @@ function applyLang(next) {
       const value = copy[next][key]
       if (value) el.setAttribute('aria-label', value)
     })
+    const label = next === 'fa' ? 'EN' : 'فا'
     const toggle = document.getElementById('langToggle')
-    if (toggle) toggle.textContent = next === 'fa' ? 'EN' : 'فا'
+    if (toggle) toggle.textContent = label
+    const drawerToggle = document.getElementById('langToggleDrawer')
+    if (drawerToggle) drawerToggle.textContent = label
   } finally {
     delete root.dataset.i18n
   }
@@ -186,6 +206,23 @@ function applyLang(next) {
 function setupReveal() {
   const nodes = document.querySelectorAll('[data-reveal]')
   if (!nodes.length) return
+  if (window.gsap && window.ScrollTrigger) {
+    window.gsap.registerPlugin(window.ScrollTrigger)
+    nodes.forEach((n) => {
+      window.gsap.fromTo(
+        n,
+        { autoAlpha: 0, y: 36 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: n, start: 'top 88%' },
+        },
+      )
+    })
+    return
+  }
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -203,23 +240,84 @@ function setupReveal() {
 function setupMenu() {
   const btn = document.getElementById('menuBtn')
   const drawer = document.getElementById('navDrawer')
+  const close = document.getElementById('menuClose')
   if (!btn || !drawer) return
-  btn.addEventListener('click', () => {
-    const open = drawer.classList.toggle('is-open')
+  const setOpen = (open) => {
+    drawer.classList.toggle('is-open', open)
     btn.setAttribute('aria-expanded', open ? 'true' : 'false')
+    document.body.style.overflow = open ? 'hidden' : ''
+  }
+  btn.addEventListener('click', () => setOpen(!drawer.classList.contains('is-open')))
+  close?.addEventListener('click', () => setOpen(false))
+  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)))
+}
+
+function setupMotion() {
+  const gsap = window.gsap
+  const ScrollTrigger = window.ScrollTrigger
+  if (window.Lenis) {
+    const lenis = new window.Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    })
+    function raf(time) {
+      lenis.raf(time)
+      requestAnimationFrame(raf)
+    }
+    requestAnimationFrame(raf)
+    if (gsap && ScrollTrigger) {
+      lenis.on('scroll', ScrollTrigger.update)
+      gsap.ticker.add((time) => lenis.raf(time * 1000))
+      gsap.ticker.lagSmoothing(0)
+    }
+  }
+
+  if (!(gsap && ScrollTrigger)) return
+  gsap.registerPlugin(ScrollTrigger)
+
+  const hero = document.querySelector('.hero')
+  if (hero) {
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+    tl.from('.hero-visual', { autoAlpha: 0, y: 40, duration: 1.1 }).from(
+      '.hero-copy > *',
+      { autoAlpha: 0, y: 24, duration: 0.7, stagger: 0.08 },
+      '-=0.55',
+    )
+  }
+
+  document.querySelectorAll('.world').forEach((card) => {
+    const img = card.querySelector('img')
+    if (!img) return
+    gsap.to(img, {
+      yPercent: 8,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: card,
+        scrub: true,
+        start: 'top bottom',
+        end: 'bottom top',
+      },
+    })
   })
 }
 
-document.getElementById('langToggle')?.addEventListener('click', () => {
+function toggleLang() {
   applyLang(getLang() === 'fa' ? 'en' : 'fa')
+  const drawerToggle = document.getElementById('langToggleDrawer')
+  if (drawerToggle) drawerToggle.textContent = getLang() === 'fa' ? 'EN' : 'فا'
   const drawer = document.getElementById('navDrawer')
-  const btn = document.getElementById('menuBtn')
   if (drawer?.classList.contains('is-open')) {
     drawer.classList.remove('is-open')
-    btn?.setAttribute('aria-expanded', 'false')
+    document.getElementById('menuBtn')?.setAttribute('aria-expanded', 'false')
+    document.body.style.overflow = ''
   }
-})
+}
+
+document.getElementById('langToggle')?.addEventListener('click', toggleLang)
+document.getElementById('langToggleDrawer')?.addEventListener('click', toggleLang)
 
 applyLang(getLang())
-setupReveal()
 setupMenu()
+setupReveal()
+setupMotion()

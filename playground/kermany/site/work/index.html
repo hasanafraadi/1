@@ -22,14 +22,14 @@
   <title>Work — Jim Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/site.css" />
-  
+
 </head>
-<body class="theme-night ">
+<body>
   <div class="grain" aria-hidden="true"></div>
   <header class="top">
-    <a class="brand" href="../index.html"><span class="star" aria-hidden="true"></span><span>Jim Design</span></a>
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">مج</span><span>Jim Design</span></a>
     <nav class="nav-desktop" aria-label="Primary">
       <a href="../work/index.html" aria-current="page" data-i18n="nav.work">کارها</a>
       <a href="../work/iraten.html" data-i18n="nav.iraten">ایراتن</a>
@@ -40,100 +40,89 @@
       <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" data-i18n="nav.menu" data-i18n-aria="nav.menu">منو</button>
       <button type="button" class="lang" id="langToggle" aria-label="Language">EN</button>
     </div>
-    <nav class="nav-drawer" id="navDrawer" aria-label="Mobile">
-      <a href="../work/index.html" data-i18n="nav.work">کارها</a>
-      <a href="../work/iraten.html" data-i18n="nav.iraten">ایراتن</a>
-      <a href="../about/index.html" data-i18n="nav.about">درباره</a>
-      <a href="../contact/index.html" data-i18n="nav.contact">تماس</a>
-    </nav>
   </header>
-  
+  <nav class="nav-drawer" id="navDrawer" aria-label="Mobile">
+    <button type="button" class="nav-drawer-close" id="menuClose" data-i18n="nav.close">بستن</button>
+    <button type="button" class="lang" id="langToggleDrawer" aria-label="Language" style="width:fit-content;margin-bottom:1rem">EN</button>
+    <a href="../work/index.html" data-i18n="nav.work">کارها</a>
+    <a href="../work/iraten.html" data-i18n="nav.iraten">ایراتن</a>
+    <a href="../about/index.html" data-i18n="nav.about">درباره</a>
+    <a href="../contact/index.html" data-i18n="nav.contact">تماس</a>
+  </nav>
 <main>
-  <header class="page-hero section-narrow" data-reveal>
+  <header class="page-hero" data-reveal>
     <p class="crumb"><a href="../index.html" data-i18n="crumb.home">خانه</a> / <span data-i18n="crumb.work">کارها</span></p>
     <h1 data-i18n="work.title">کارها</h1>
-    <p class="sub" data-i18n="work.sub">برندینگ و هویت بصری.</p>
+    <p class="sub" data-i18n="work.sub">برندینگ و هویت بصری — از پورتفولیو تا کیس ایراتن.</p>
   </header>
   <section class="section section-narrow" style="padding-top:0">
-    <ul class="work-list">
-      <li data-reveal>
-        <a class="work-row" href="./pakia.html">
-          <img src="../assets/projects/pakia/hero.jpg" alt="" loading="lazy" />
-          <div>
-            <h3 data-i18n="p.pakia.title">پاکیما</h3>
-            <p data-i18n="p.pakia.meta">برندینگ و هویت بصری · صابون بچه</p>
-          </div>
-          <span class="arrow" aria-hidden="true"></span>
-        </a>
-      </li>
-      <li data-reveal>
-        <a class="work-row" href="./zhoana.html">
-          <img src="../assets/projects/zhoana/hero.jpg" alt="" loading="lazy" />
-          <div>
-            <h3 data-i18n="p.zhoana.title">ژوانا</h3>
-            <p data-i18n="p.zhoana.meta">لوگو و هویت · گلخانه و گالری</p>
-          </div>
-          <span class="arrow" aria-hidden="true"></span>
-        </a>
-      </li>
-      <li data-reveal>
-        <a class="work-row" href="./selma.html">
-          <img src="../assets/projects/selma/hero.jpg" alt="" loading="lazy" />
-          <div>
-            <h3 data-i18n="p.selma.title">سَلما</h3>
-            <p data-i18n="p.selma.meta">لوگو، اپ و هویت بصری · سلامت زنان</p>
-          </div>
-          <span class="arrow" aria-hidden="true"></span>
-        </a>
-      </li>
-      <li data-reveal>
-        <a class="work-row" href="./vanil.html">
-          <img src="../assets/projects/vanil/hero.jpg" alt="" loading="lazy" />
-          <div>
-            <h3 data-i18n="p.vanil.title">وانیل</h3>
-            <p data-i18n="p.vanil.meta">هویت بصری و بسته‌بندی · شکلات دبی</p>
-          </div>
-          <span class="arrow" aria-hidden="true"></span>
-        </a>
-      </li>
-      <li data-reveal>
-        <a class="work-row" href="./cabine.html">
-          <img src="../assets/projects/cabine/hero.jpg" alt="" loading="lazy" />
-          <div>
-            <h3 data-i18n="p.cabine.title">کابینو دیزاین</h3>
-            <p data-i18n="p.cabine.meta">لوگو و رنگ · کابینت و دکوراسیون</p>
-          </div>
-          <span class="arrow" aria-hidden="true"></span>
-        </a>
-      </li>
-      <li data-reveal>
-        <a class="work-row" href="./titi.html">
-          <img src="../assets/projects/titi/hero.jpg" alt="" loading="lazy" />
-          <div>
-            <h3 data-i18n="p.titi.title">تی‌تی و نی‌نی</h3>
-            <p data-i18n="p.titi.meta">لوگو و رنگ · پوشاک کودک</p>
-          </div>
-          <span class="arrow" aria-hidden="true"></span>
-        </a>
-      </li>
-      <li data-reveal>
-        <a class="work-row" href="./iraten.html">
-          <img src="../assets/iraten/mood.jpg" alt="" loading="lazy" />
-          <div>
-            <h3 data-i18n="p.iraten.title">ایراتن</h3>
-            <p data-i18n="p.iraten.meta">هویت بصری · لوگوتایپ</p>
-          </div>
-          <span class="arrow" aria-hidden="true"></span>
-        </a>
-      </li>
-    </ul>
+    <div class="worlds">
+      <a class="world world-pakia" href="./pakia.html" data-reveal>
+        <img src="../assets/projects/pakia/hero.jpg" alt="" loading="lazy" />
+        <div class="world-inner">
+          <span class="world-num">01</span>
+          <h3 data-i18n="p.pakia.title">پاکیما</h3>
+          <p data-i18n="p.pakia.meta">برندینگ و هویت بصری · صابون بچه</p>
+        </div>
+      </a>
+      <a class="world world-zhoana" href="./zhoana.html" data-reveal>
+        <img src="../assets/projects/zhoana/hero.jpg" alt="" loading="lazy" />
+        <div class="world-inner">
+          <span class="world-num">02</span>
+          <h3 data-i18n="p.zhoana.title">ژوانا</h3>
+          <p data-i18n="p.zhoana.meta">لوگو و هویت · گالری و گلخانه</p>
+        </div>
+      </a>
+      <a class="world world-selma" href="./selma.html" data-reveal>
+        <img src="../assets/projects/selma/hero.jpg" alt="" loading="lazy" />
+        <div class="world-inner">
+          <span class="world-num">03</span>
+          <h3 data-i18n="p.selma.title">سَلما</h3>
+          <p data-i18n="p.selma.meta">لوگو، اپ و هویت بصری · سلامت زنان</p>
+        </div>
+      </a>
+      <a class="world world-vanil" href="./vanil.html" data-reveal>
+        <img src="../assets/projects/vanil/hero.jpg" alt="" loading="lazy" />
+        <div class="world-inner">
+          <span class="world-num">04</span>
+          <h3 data-i18n="p.vanil.title">وانیل</h3>
+          <p data-i18n="p.vanil.meta">هویت بصری و بسته‌بندی · شکلات دبی</p>
+        </div>
+      </a>
+      <a class="world world-cabine" href="./cabine.html" data-reveal>
+        <img src="../assets/projects/cabine/hero.jpg" alt="" loading="lazy" />
+        <div class="world-inner">
+          <span class="world-num">05</span>
+          <h3 data-i18n="p.cabine.title">کابینو دیزاین</h3>
+          <p data-i18n="p.cabine.meta">لوگو و رنگ · کابینت و دکوراسیون</p>
+        </div>
+      </a>
+      <a class="world world-titi" href="./titi.html" data-reveal>
+        <img src="../assets/projects/titi/hero.jpg" alt="" loading="lazy" />
+        <div class="world-inner">
+          <span class="world-num">06</span>
+          <h3 data-i18n="p.titi.title">تی‌تی و نی‌نی</h3>
+          <p data-i18n="p.titi.meta">لوگو و رنگ · پوشاک کودک</p>
+        </div>
+      </a>
+      <a class="world world-iraten world-featured" href="./iraten.html" data-reveal>
+        <img src="../assets/iraten/mood.jpg" alt="" loading="lazy" />
+        <div class="world-inner">
+          <span class="world-num">07</span>
+          <h3 data-i18n="p.iraten.title">ایراتن</h3>
+          <p data-i18n="p.iraten.meta">هویت بصری · لوگوتایپ‌های پیشنهادی</p>
+        </div>
+      </a>
+    </div>
   </section>
 </main>
-
   <footer class="foot">
     <span>Jim Design</span>
     <span data-i18n="foot.note">Jim Design · هویت بصری</span>
   </footer>
-  <script src="../js/site.js" type="module"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="../js/site.js"></script>
 </body>
 </html>
