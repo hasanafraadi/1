@@ -329,6 +329,7 @@ function setupMenu() {
   }
 
   setDrawerOpen = setOpen
+  drawer.setAttribute('data-lenis-prevent', '')
   setOpen(false, { focus: false })
 
   btn.addEventListener('click', () => setOpen(!drawer.classList.contains('is-open')))
@@ -337,6 +338,19 @@ function setupMenu() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false)
   })
+
+  const desktopQuery = window.matchMedia('(min-width: 860px)')
+  const syncDrawerToViewport = () => {
+    if (desktopQuery.matches && drawer.classList.contains('is-open')) {
+      setOpen(false, { focus: false })
+    }
+  }
+  if (typeof desktopQuery.addEventListener === 'function') {
+    desktopQuery.addEventListener('change', syncDrawerToViewport)
+  } else {
+    desktopQuery.addListener(syncDrawerToViewport)
+  }
+  window.addEventListener('orientationchange', syncDrawerToViewport)
 }
 
 function setupMotion() {

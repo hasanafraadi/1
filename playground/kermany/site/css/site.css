@@ -164,9 +164,10 @@ button {
   align-content: start;
   align-items: start;
   gap: 1rem;
-  padding: calc(var(--header-h) + 1rem) var(--pad) 2rem;
+  padding: 1rem var(--pad) 2rem;
   overflow-y: auto;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: rgba(19, 20, 29, 0.97);
   visibility: hidden;
   pointer-events: none;
@@ -189,12 +190,15 @@ button {
 }
 
 .nav-drawer-close {
-  position: absolute;
-  top: 1rem;
-  inset-inline-end: var(--pad);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  justify-self: end;
+  margin-block-end: 0.25rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.45rem 0.9rem;
+  background: rgba(19, 20, 29, 0.92);
 }
 
 main {
