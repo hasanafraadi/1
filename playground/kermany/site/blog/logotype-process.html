@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    (() => {
+      try {
+        const lang = localStorage.getItem('jim-lang') === 'en' ? 'en' : 'fa';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+        setTimeout(() => {
+          if (document.documentElement.dataset.i18n === 'pending') {
+            delete document.documentElement.dataset.i18n;
+          }
+        }, 2500);
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <title>Logotype process — Jim Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/site.css" />
+
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">مج</span><span>Jim Design</span></a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="../work/index.html" data-i18n="nav.work">کارها</a>
+      <a href="../work/iraten.html" data-i18n="nav.iraten">ایراتن</a>
+      <a href="./index.html" aria-current="page" data-i18n="nav.blog">وبلاگ</a>
+      <a href="../about/index.html" data-i18n="nav.about">درباره</a>
+      <a href="../contact/index.html" data-i18n="nav.contact">تماس</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" data-i18n="nav.menu" data-i18n-aria="nav.menu">منو</button>
+      <button type="button" class="lang" id="langToggle" aria-label="Language">EN</button>
+    </div>
+  </header>
+  <nav class="nav-drawer" id="navDrawer" aria-label="Mobile">
+    <button type="button" class="nav-drawer-close" id="menuClose" data-i18n="nav.close">بستن</button>
+    <button type="button" class="lang" id="langToggleDrawer" aria-label="Language" style="width:fit-content;margin-bottom:1rem">EN</button>
+    <a href="../work/index.html" data-i18n="nav.work">کارها</a>
+    <a href="../work/iraten.html" data-i18n="nav.iraten">ایراتن</a>
+    <a href="./index.html" aria-current="page" data-i18n="nav.blog">وبلاگ</a>
+    <a href="../about/index.html" data-i18n="nav.about">درباره</a>
+    <a href="../contact/index.html" data-i18n="nav.contact">تماس</a>
+  </nav>
+<main>
+  <header class="page-hero" data-reveal>
+    <p class="crumb"><a href="../index.html" data-i18n="crumb.home">خانه</a> / <a href="./index.html" data-i18n="crumb.blog">وبلاگ</a></p>
+    <p class="article-date" data-i18n="b.post1.date">آذر ۱۴۰۴</p>
+    <h1 data-i18n="b.post1.title">فرآیند لوگوتایپ</h1>
+    <p class="sub" data-i18n="b.post1.lede">از اسکچ خام تا فرم نهایی — چطور یک نام، صدا پیدا می‌کند.</p>
+  </header>
+  <article class="article" data-reveal>
+    <p data-i18n="b.post1.body1"></p>
+    <p data-i18n="b.post1.body2"></p>
+    <p data-i18n="b.post1.body3"></p>
+  </article>
+</main>
+  <footer class="foot">
+    <span>Jim Design</span>
+    <span data-i18n="foot.note">Jim Design · هویت بصری</span>
+    <a href="http://127.0.0.1:3001/admin" rel="noopener" data-i18n="foot.admin">مدیریت</a>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

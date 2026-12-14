@@ -2,6 +2,7 @@ const copy = {
   fa: {
     'nav.work': 'کارها',
     'nav.iraten': 'ایراتن',
+    'nav.blog': 'وبلاگ',
     'nav.about': 'درباره',
     'nav.contact': 'تماس',
     'nav.menu': 'منو',
@@ -33,9 +34,40 @@ const copy = {
     'about.note': 'Jim Design · ارائه و کار واقعی',
     'contact.title': 'تماس',
     'contact.lede': 'برای پروژه جدید یا همکاری، از این راه‌ها در دسترس هستم.',
+    'blog.title': 'وبلاگ',
+    'blog.sub': 'یادداشت‌هایی درباره لوگوتایپ، رنگ و هویت بصری.',
+    'b.post1.title': 'فرآیند لوگوتایپ',
+    'b.post1.date': 'آذر ۱۴۰۴',
+    'b.post1.lede': 'از اسکچ خام تا فرم نهایی — چطور یک نام، صدا پیدا می‌کند.',
+    'b.post1.body1':
+      'لوگوتایپ از خوانایی شروع می‌شود، نه از تزئین. اول وزن حروف، فاصله‌ها و ریتم خط پایه را می‌سنجم؛ بعد اجازه می‌دهم شخصیت برند وارد فرم شود.',
+    'b.post1.body2':
+      'در اتودهای اولیه معمولاً سه مسیر موازی می‌سازم: یکی محافظه‌کار و پایدار، یکی کمی جسورتر، و یکی که ریشهٔ فرهنگی را پررنگ‌تر نشان می‌دهد. مقایسهٔ این سه مسیر، تصمیم نهایی را روشن می‌کند.',
+    'b.post1.body3':
+      'فرم نهایی وقتی درست است که هم در سایز کوچک روی اپلیکیشن خوانا بماند و هم در سایز بزرگ، مثل یک امضا، حضور داشته باشد — بدون اینکه فریاد بزند.',
+    'b.post2.title': 'دنیاهای رنگی',
+    'b.post2.date': 'آبان ۱۴۰۴',
+    'b.post2.lede': 'هر برند یک اقلیم رنگی دارد؛ پالت فقط چند کد هگز نیست.',
+    'b.post2.body1':
+      'رنگ در هویت بصری مثل آب‌وهواست: فضا می‌سازد، حس می‌دهد و مرز بین برندها را تعریف می‌کند. قبل از انتخاب کد، از کنتراست، دما و نسبت‌ها حرف می‌زنم.',
+    'b.post2.body2':
+      'یک پالت خوب معمولاً یک رنگ غالب، یک رنگ حمایتی و یک اکسانت دارد. زیاده‌روی در رنگ‌های «زیبا» اغلب هویت را رقیق می‌کند؛ محدودیت، وضوح می‌آورد.',
+    'b.post2.body3':
+      'در پروژه‌هایی مثل پوشاک کودک یا فشن پریمیوم، دنیاهای رنگی کاملاً متفاوت‌اند — اما قاعده یکی است: رنگ باید با مخاطب و محصول هم‌صدا باشد، نه فقط با سلیقهٔ لحظه‌ای.',
+    'b.post3.title': 'اصالت ایرانی در برند مینیمال',
+    'b.post3.date': 'مهر ۱۴۰۴',
+    'b.post3.lede': 'چطور می‌توان مینیمال بود و هنوز ریشه‌دار به‌نظر رسید.',
+    'b.post3.body1':
+      'مینیمالیسم به‌معنای حذف هویت نیست. گاهی یک انحنای ظریف، یک نسبت حروف، یا یک سکوت حساب‌شده در ترکیب، کافی است تا حس ایرانی بودن بدون کلیشه منتقل شود.',
+    'b.post3.body2':
+      'از نقوش شلوغ و نمادهای تکراری دوری می‌کنم. به‌جایش روی ریتم، تعادل و سکون کار می‌کنم — چیزهایی که در معماری و خوشنویسی هم آشناست، اما در برند معاصر به‌شکل تازه‌ای ظاهر می‌شود.',
+    'b.post3.body3':
+      'هدف این است که برند هم در بازار جهانی خوانا باشد و هم برای مخاطب ایرانی، آشنا و قابل اعتماد. مینیمال و ریشه‌دار می‌توانند کنار هم بنشینند.',
     'foot.note': 'Jim Design · هویت بصری',
+    'foot.admin': 'مدیریت',
     'crumb.home': 'خانه',
     'crumb.work': 'کارها',
+    'crumb.blog': 'وبلاگ',
     'next': 'بعدی',
     'prev': 'قبلی',
     'story': 'داستان طرح',
@@ -84,6 +116,7 @@ const copy = {
   en: {
     'nav.work': 'Work',
     'nav.iraten': 'Iraten',
+    'nav.blog': 'Blog',
     'nav.about': 'About',
     'nav.contact': 'Contact',
     'nav.menu': 'Menu',
@@ -115,9 +148,40 @@ const copy = {
     'about.note': 'Jim Design · real presentation work',
     'contact.title': 'Contact',
     'contact.lede': 'For a new project or collaboration, reach me here.',
+    'blog.title': 'Blog',
+    'blog.sub': 'Notes on logotypes, colour, and visual identity.',
+    'b.post1.title': 'Logotype process',
+    'b.post1.date': 'Dec 2025',
+    'b.post1.lede': 'From rough sketch to final form — how a name finds its voice.',
+    'b.post1.body1':
+      'A logotype starts with readability, not decoration. I weigh letterforms, spacing, and baseline rhythm first — then let the brand’s character enter the form.',
+    'b.post1.body2':
+      'Early studies usually run three parallel paths: one steady and conservative, one a little bolder, and one that leans into cultural roots. Comparing those paths clarifies the final call.',
+    'b.post1.body3':
+      'The final mark works when it stays legible at app size and still feels like a signature when large — present without shouting.',
+    'b.post2.title': 'Colour worlds',
+    'b.post2.date': 'Nov 2025',
+    'b.post2.lede': 'Every brand has a colour climate; a palette is more than a few hex codes.',
+    'b.post2.body1':
+      'Colour in identity is like weather: it builds atmosphere, sets feeling, and draws borders between brands. Before picking codes, I talk about contrast, temperature, and proportion.',
+    'b.post2.body2':
+      'A strong palette usually needs one dominant, one support, and one accent. Too many “pretty” colours dilute identity; limits create clarity.',
+    'b.post2.body3':
+      'Kidswear and premium fashion live in different colour worlds — but the rule is the same: colour should match audience and product, not a momentary taste.',
+    'b.post3.title': 'Iranian character in minimal brands',
+    'b.post3.date': 'Oct 2025',
+    'b.post3.lede': 'How to stay minimal and still feel rooted.',
+    'b.post3.body1':
+      'Minimalism is not erasing identity. Sometimes a subtle curve, a letter proportion, or a deliberate pause in the composition is enough to carry Iranian character without cliché.',
+    'b.post3.body2':
+      'I avoid busy motifs and tired symbols. Instead I work with rhythm, balance, and stillness — qualities familiar from architecture and calligraphy, made new in a contemporary brand.',
+    'b.post3.body3':
+      'The aim is a brand that reads globally and still feels familiar and trustworthy to an Iranian audience. Minimal and rooted can sit side by side.',
     'foot.note': 'Jim Design · visual identity',
+    'foot.admin': 'Admin',
     'crumb.home': 'Home',
     'crumb.work': 'Work',
+    'crumb.blog': 'Blog',
     'next': 'Next',
     'prev': 'Prev',
     'story': 'Design story',

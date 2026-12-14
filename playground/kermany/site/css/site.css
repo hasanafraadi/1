@@ -541,7 +541,8 @@ main {
   margin-inline: auto;
 }
 
-.page-hero .eyebrow {
+.page-hero .eyebrow,
+.page-hero .article-date {
   margin-top: 1rem;
 }
 
@@ -766,15 +767,98 @@ html[dir="ltr"] .contact-links a:hover {
   transform: translateX(4px);
 }
 
+.blog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 4rem;
+  display: grid;
+  gap: 0;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.blog-item {
+  border-top: 1px solid var(--line);
+}
+
+.blog-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.blog-item a {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1.6rem 0;
+  transition: opacity 0.25s var(--ease);
+}
+
+.blog-item a:hover {
+  opacity: 0.72;
+}
+
+.blog-item h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 4vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.blog-item .lede {
+  margin: 0;
+  color: var(--ink-dim);
+  max-width: 36rem;
+  line-height: 1.65;
+}
+
+.article-date,
+.blog-item .article-date {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+
+.article {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 0 var(--pad) 4rem;
+}
+
+.article p {
+  margin: 0 0 1.15rem;
+  color: var(--ink-dim);
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.article p:last-child {
+  margin-bottom: 0;
+}
+
 .foot {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 0.75rem;
   padding: 2rem var(--pad) 2.5rem;
   border-top: 1px solid var(--line);
   color: var(--ink-dim);
   font-size: 0.88rem;
+}
+
+.foot a {
+  color: var(--ink-dim);
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.foot a:hover {
+  color: var(--ink);
+  border-color: var(--ink-dim);
 }
 
 [data-reveal] {
@@ -796,7 +880,8 @@ html[lang="en"] .eyebrow,
 html[lang="en"] .world-num,
 html[lang="en"] .scroll-cue,
 html[lang="en"] .lang,
-html[lang="en"] .film figcaption {
+html[lang="en"] .film figcaption,
+html[lang="en"] .article-date {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
