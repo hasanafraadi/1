@@ -6,6 +6,7 @@
   --line: rgba(18, 18, 18, 0.12);
   --accent: #1f4d38;
   --glow: rgba(18, 18, 18, 0.06);
+  --header-h: 3.6rem;
   --display: "Syne", "Vazirmatn", system-ui, sans-serif;
   --body: "Vazirmatn", "Syne", system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -19,6 +20,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
 }
 
 body {
@@ -60,10 +62,11 @@ a {
   top: 0;
   z-index: 40;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 1rem;
-  padding: 0.9rem clamp(1rem, 3vw, 2.5rem);
+  min-height: var(--header-h);
+  padding: 0.75rem clamp(1rem, 3vw, 2.5rem);
   backdrop-filter: blur(10px);
   background: color-mix(in srgb, var(--paper) 78%, transparent);
   border-bottom: 1px solid var(--line);
@@ -75,7 +78,7 @@ a {
   gap: 0.55rem;
   font-family: var(--display);
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 }
 
 .star {
@@ -108,7 +111,7 @@ a {
   color: var(--ink);
   font: inherit;
   font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   padding: 0.45rem 0.7rem;
   cursor: pointer;
   transition: background 0.25s var(--ease), color 0.25s var(--ease);
@@ -122,7 +125,8 @@ a {
 .hero {
   position: relative;
   display: grid;
-  min-height: 100svh;
+  /* Keep CTAs inside the first screen below the sticky header */
+  min-height: calc(100svh - var(--header-h));
   align-items: end;
   overflow: hidden;
 }
@@ -152,7 +156,7 @@ a {
   margin: 0 0 0.75rem;
   font-family: var(--display);
   font-size: 0.85rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: #e8f0ea;
 }
@@ -163,7 +167,7 @@ a {
   font-weight: 800;
   font-size: clamp(2.1rem, 5.4vw, 4.2rem);
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   overflow-wrap: normal;
   word-break: normal;
   hyphens: none;
@@ -255,6 +259,7 @@ html[lang="en"] .hero h1 {
 .about,
 .contact {
   padding-block: clamp(3.5rem, 8vw, 6rem);
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
 .section-head h2,
@@ -329,7 +334,7 @@ html[lang="en"] .hero h1 {
 
 .case .meta {
   font-family: var(--display);
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 
 .case-rail {
@@ -426,6 +431,17 @@ html[lang="en"] body {
   font-family: "Syne", "Vazirmatn", system-ui, sans-serif;
 }
 
+html[lang="en"] .brand,
+html[lang="en"] .lang,
+html[lang="en"] .eyebrow,
+html[lang="en"] .case .meta {
+  letter-spacing: 0.08em;
+}
+
+html[lang="en"] .eyebrow {
+  letter-spacing: 0.14em;
+}
+
 html[lang="en"] .hero h1,
 html[lang="en"] .section-head h2,
 html[lang="en"] .case h2,
@@ -435,8 +451,13 @@ html[lang="en"] .contact h2 {
 }
 
 @media (min-width: 860px) {
+  .top {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
   .nav {
     display: flex;
+    justify-content: center;
   }
 
   .hero-copy {
