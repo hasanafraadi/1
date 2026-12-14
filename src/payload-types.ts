@@ -1796,7 +1796,7 @@ export interface SiteSetting {
     [k: string]: unknown;
   } | null;
   /**
-   * Email address or short contact line shown on About and Contact.
+   * Shown on About and Contact. Email addresses and http(s) URLs become links; other text is shown as plain text.
    */
   contactLine?: string | null;
   /**

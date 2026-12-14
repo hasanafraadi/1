@@ -10,12 +10,13 @@ import { post1 } from './post-1'
 import { post2 } from './post-2'
 import { post3 } from './post-3'
 
+// Keep `projects` out of this list. Seed replaces demo pages/posts/media only;
+// wiping projects without recreating them would erase the portfolio.
 const collections: CollectionSlug[] = [
   'categories',
   'media',
   'pages',
   'posts',
-  'projects',
   'forms',
   'form-submissions',
   'search',

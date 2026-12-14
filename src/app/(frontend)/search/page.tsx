@@ -61,7 +61,12 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
   const archiveResults: ArchiveResult[] = results.docs.map((result) => ({
     title: result.title || 'Untitled',
     slug: result.slug || '',
-    categories: undefined,
+    categories: (result.categories || [])
+      .filter((category) => Boolean(category?.title))
+      .map((category) => ({
+        id: category.categoryID || category.id || category.title || 'category',
+        title: category.title || 'Untitled category',
+      })) as unknown as ArchiveResult['categories'],
     meta: result.meta,
     relationTo: result.doc?.relationTo === 'projects' ? 'projects' : 'posts',
   }))

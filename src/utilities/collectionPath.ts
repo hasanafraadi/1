@@ -12,8 +12,10 @@ export const getCollectionPath = (
 ): string => {
   if (!slug) return '/'
 
+  // Keep `/home` for the CMS page document so draft/live preview hit `[slug]`,
+  // not the portfolio homepage at `/`.
   if (collection === 'pages') {
-    return slug === 'home' ? '/' : `/${slug}`
+    return `/${slug}`
   }
 
   const prefix = collectionPrefixMap[collection as CollectionSlug]
