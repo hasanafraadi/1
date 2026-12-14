@@ -58,7 +58,7 @@ const getPagesSitemap = unstable_cache(
       },
     ]
 
-    const reservedSlugs = new Set(['home', 'about', 'contact', 'work', 'posts', 'search'])
+    const reservedSlugs = new Set(['home', 'about', 'contact', 'work', 'blog', 'posts', 'search'])
 
     const sitemap = results.docs
       ? results.docs
