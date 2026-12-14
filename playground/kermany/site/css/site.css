@@ -408,6 +408,10 @@ button {
   transition: opacity 0.25s var(--ease), transform 0.3s var(--ease);
 }
 
+.work-row .arrow::before {
+  content: '→';
+}
+
 html[dir="rtl"] .work-row .arrow {
   transform: scaleX(-1);
 }

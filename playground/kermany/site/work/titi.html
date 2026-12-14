@@ -10,6 +10,11 @@
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
         if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+        setTimeout(() => {
+          if (document.documentElement.dataset.i18n === 'pending') {
+            delete document.documentElement.dataset.i18n;
+          }
+        }, 2500);
       } catch (_) {}
     })();
   </script>
@@ -57,7 +62,7 @@
             <p class="sub" data-i18n="p.titi.body"></p>
         <p class="eyebrow" style="margin-top:1.25rem" data-i18n="palette">پالت رنگ</p><div class="swatches"><span class="swatch" title="#d28a9a"><i style="background:#d28a9a"></i>#d28a9a</span><span class="swatch" title="#cfe7f5"><i style="background:#cfe7f5"></i>#cfe7f5</span><span class="swatch" title="#f4efe6"><i style="background:#f4efe6"></i>#f4efe6</span><span class="swatch" title="#3a3a3a"><i style="background:#3a3a3a"></i>#3a3a3a</span></div></div><figure><img src="../assets/projects/titi/variants.jpg" alt="" loading="lazy" /></figure></section>
   <section class="section section-narrow" data-reveal><div class="gallery"><figure><img src="../assets/projects/titi/variants.jpg" alt="" loading="lazy" /></figure><figure><img src="../assets/projects/titi/pattern.jpg" alt="" loading="lazy" /></figure><figure><img src="../assets/projects/titi/palette.jpg" alt="" loading="lazy" /></figure></div></section>
-  <nav class="section section-narrow pager" data-reveal><a href="./cabine.html"><span class="pager-arrow" aria-hidden="true"></span> <span data-i18n="prev">قبلی</span> · <span data-i18n="p.cabine.title"></span></a><span></span></nav>
+  <nav class="section section-narrow pager" data-reveal><a href="./cabine.html"><span class="pager-arrow" aria-hidden="true"></span> <span data-i18n="prev">قبلی</span> · <span data-i18n="p.cabine.title"></span></a><a href="./iraten.html"><span data-i18n="next">بعدی</span> · <span data-i18n="p.iraten.title"></span> <span class="pager-arrow pager-arrow-next" aria-hidden="true"></span></a></nav>
 </main>
 
   <footer class="foot">

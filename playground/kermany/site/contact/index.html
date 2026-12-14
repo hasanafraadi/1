@@ -10,6 +10,11 @@
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
         if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+        setTimeout(() => {
+          if (document.documentElement.dataset.i18n === 'pending') {
+            delete document.documentElement.dataset.i18n;
+          }
+        }, 2500);
       } catch (_) {}
     })();
   </script>

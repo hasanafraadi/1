@@ -149,27 +149,36 @@ const copy = {
 }
 
 function getLang() {
-  return localStorage.getItem('jim-lang') === 'en' ? 'en' : 'fa'
+  try {
+    return localStorage.getItem('jim-lang') === 'en' ? 'en' : 'fa'
+  } catch (_) {
+    return 'fa'
+  }
 }
 
 function applyLang(next) {
-  localStorage.setItem('jim-lang', next)
   const root = document.documentElement
-  root.lang = next
-  root.dir = next === 'fa' ? 'rtl' : 'ltr'
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n')
-    const value = copy[next][key]
-    if (value) el.textContent = value
-  })
-  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
-    const key = el.getAttribute('data-i18n-aria')
-    const value = copy[next][key]
-    if (value) el.setAttribute('aria-label', value)
-  })
-  const toggle = document.getElementById('langToggle')
-  if (toggle) toggle.textContent = next === 'fa' ? 'EN' : 'فا'
-  delete root.dataset.i18n
+  try {
+    try {
+      localStorage.setItem('jim-lang', next)
+    } catch (_) {}
+    root.lang = next
+    root.dir = next === 'fa' ? 'rtl' : 'ltr'
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n')
+      const value = copy[next][key]
+      if (value) el.textContent = value
+    })
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria')
+      const value = copy[next][key]
+      if (value) el.setAttribute('aria-label', value)
+    })
+    const toggle = document.getElementById('langToggle')
+    if (toggle) toggle.textContent = next === 'fa' ? 'EN' : 'فا'
+  } finally {
+    delete root.dataset.i18n
+  }
 }
 
 function setupReveal() {

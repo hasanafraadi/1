@@ -10,6 +10,11 @@
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
         if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+        setTimeout(() => {
+          if (document.documentElement.dataset.i18n === 'pending') {
+            delete document.documentElement.dataset.i18n;
+          }
+        }, 2500);
       } catch (_) {}
     })();
   </script>
@@ -46,7 +51,7 @@
 <main>
   <header class="page-hero section-narrow" data-reveal>
     <p class="crumb"><a href="../index.html" data-i18n="crumb.home">خانه</a> / <a href="./index.html" data-i18n="crumb.work">کارها</a> / <span data-i18n="p.zhoana.title">ژوانا</span></p>
-    <p class="eyebrow" data-i18n="p.zhoana.meta">لوگو و هویت · گلخانه و کافه</p>
+    <p class="eyebrow" data-i18n="p.zhoana.meta">لوگو و هویت · گالری و گلخانه</p>
     <h1 data-i18n="p.zhoana.title">ژوانا</h1>
   </header>
   

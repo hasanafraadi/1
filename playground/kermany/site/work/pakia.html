@@ -10,11 +10,16 @@
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
         if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+        setTimeout(() => {
+          if (document.documentElement.dataset.i18n === 'pending') {
+            delete document.documentElement.dataset.i18n;
+          }
+        }, 2500);
       } catch (_) {}
     })();
   </script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <title>پاکیا — Jim Design</title>
+  <title>پاکیما — Jim Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />

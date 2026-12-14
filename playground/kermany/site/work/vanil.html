@@ -10,6 +10,11 @@
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
         if (lang === 'en') document.documentElement.dataset.i18n = 'pending';
+        setTimeout(() => {
+          if (document.documentElement.dataset.i18n === 'pending') {
+            delete document.documentElement.dataset.i18n;
+          }
+        }, 2500);
       } catch (_) {}
     })();
   </script>
@@ -46,7 +51,7 @@
 <main>
   <header class="page-hero section-narrow" data-reveal>
     <p class="crumb"><a href="../index.html" data-i18n="crumb.home">خانه</a> / <a href="./index.html" data-i18n="crumb.work">کارها</a> / <span data-i18n="p.vanil.title">وانیل</span></p>
-    <p class="eyebrow" data-i18n="p.vanil.meta">لوگو و هویت · شیرینی خانگی</p>
+    <p class="eyebrow" data-i18n="p.vanil.meta">هویت بصری و بسته‌بندی · شکلات دبی</p>
     <h1 data-i18n="p.vanil.title">وانیل</h1>
   </header>
   
