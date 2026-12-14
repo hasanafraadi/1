@@ -1,170 +1,154 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <title>Jim Design — محمد جواد کرمانی</title>
-    <meta
-      name="description"
-      content="Sample bilingual portfolio inspired by Mohammad Javad Kermani — ideas only."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <div class="grain" aria-hidden="true"></div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <title>Jim Design — محمد جواد کرمانی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/site.css" />
+  
+</head>
+<body class="theme-night ">
+  <div class="grain" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="./index.html"><span class="star" aria-hidden="true"></span><span>Jim Design</span></a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="./work/index.html" data-i18n="nav.work">کارها</a>
+      <a href="./work/iraten.html" data-i18n="nav.iraten">ایراتن</a>
+      <a href="./about/index.html" data-i18n="nav.about">درباره</a>
+      <a href="./contact/index.html" data-i18n="nav.contact">تماس</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" data-i18n="nav.menu" data-i18n-aria="nav.menu">منو</button>
+      <button type="button" class="lang" id="langToggle" aria-label="Language">EN</button>
+    </div>
+    <nav class="nav-drawer" id="navDrawer" aria-label="Mobile">
+      <a href="./work/index.html" data-i18n="nav.work">کارها</a>
+      <a href="./work/iraten.html" data-i18n="nav.iraten">ایراتن</a>
+      <a href="./about/index.html" data-i18n="nav.about">درباره</a>
+      <a href="./contact/index.html" data-i18n="nav.contact">تماس</a>
+    </nav>
+  </header>
+  
+<main>
+  <section class="hero">
+    <figure class="hero-media"><img src="./assets/iraten/hero.jpg" alt="" width="1800" height="1406" fetchpriority="high" /></figure>
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="home.brand">جیم دیزاین</p>
+      <h1 data-i18n="home.name">محمد جواد کرمانی</h1>
+      <p class="lede" data-i18n="home.lede">طراح لوگو و هویت بصری. مینیمال، امروزی، با اصالت ایرانی.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="./work/index.html" data-i18n="home.cta">دیدن کارها</a>
+        <a class="btn btn-ghost" href="./work/iraten.html" data-i18n="home.cta2">کیس ایراتن</a>
+      </div>
+    </div>
+  </section>
 
-    <header class="top">
-      <a class="brand" href="#top" aria-label="Jim Design">
-        <span class="star" aria-hidden="true"></span>
-        <span class="brand-text">Jim Design</span>
-      </a>
-      <nav class="nav">
-        <a href="#work" data-i18n="nav.work">کارها</a>
-        <a href="#iraten" data-i18n="nav.case">ایراتن</a>
-        <a href="#about" data-i18n="nav.about">درباره</a>
-        <a href="#contact" data-i18n="nav.contact">تماس</a>
-      </nav>
-      <button type="button" class="lang" id="langToggle" aria-label="Switch language">
-        EN
-      </button>
-    </header>
+  <section class="section section-narrow" id="work">
+    <div data-reveal>
+      <h2 data-i18n="home.workTitle">کارهای منتخب</h2>
+      <p class="sub" data-i18n="home.workSub">هویت‌هایی که از داستان برند تا رنگ ساخته شده‌اند.</p>
+    </div>
+    <ul class="work-list">
 
-    <main id="top">
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow" data-i18n="hero.brand">جیم دیزاین</p>
-          <h1>
-            <span data-i18n="hero.name">محمد جواد کرمانی</span>
-          </h1>
-          <p class="lede" data-i18n="hero.lede">
-            طراح لوگو و هویت بصری — مینیمال، امروزی، با اصالت ایرانی.
-          </p>
-          <div class="cta">
-            <a class="btn primary" href="#work" data-i18n="hero.cta">مشاهده کارها</a>
-            <a class="btn ghost" href="#iraten" data-i18n="hero.cta2">کیس ایراتن</a>
+      <li data-reveal>
+        <a class="work-row" href="./work/pakia.html">
+          <img src="./assets/projects/pakia/hero.jpg" alt="" loading="lazy" />
+          <div>
+            <h3 data-i18n="p.pakia.title">پاکیا</h3>
+            <p data-i18n="p.pakia.meta">برندینگ و هویت بصری · صابون کودک</p>
           </div>
-        </div>
-        <figure class="hero-media">
-          <img
-            src="./assets/iraten/hero.jpg"
-            alt=""
-            width="1600"
-            height="900"
-            fetchpriority="high"
-          />
-        </figure>
-      </section>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
 
-      <section class="work" id="work">
-        <div class="section-head">
-          <h2 data-i18n="work.title">کارهای منتخب</h2>
-          <p data-i18n="work.sub">هویت‌هایی از پاکیا تا کابینو — نمونه‌ی ایده‌پردازی از فایل‌های پورتفولیو.</p>
-        </div>
-        <ul class="work-list">
-          <li>
-            <a class="work-row" href="#contact">
-              <img src="./assets/projects/pakia-soap.jpg" alt="" width="700" height="467" loading="lazy" />
-              <div>
-                <h3 data-i18n="p.pakia.title">پاکیا</h3>
-                <p data-i18n="p.pakia.meta">برندینگ و هویت بصری · صابون کودک</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="work-row" href="#contact">
-              <img src="./assets/projects/vanil-01.jpg" alt="" width="627" height="627" loading="lazy" />
-              <div>
-                <h3 data-i18n="p.vanil.title">وانیل</h3>
-                <p data-i18n="p.vanil.meta">لوگو و هویت · شیرینی خانگی</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="work-row" href="#contact">
-              <img src="./assets/projects/selma-01.jpg" alt="" width="627" height="627" loading="lazy" />
-              <div>
-                <h3 data-i18n="p.selma.title">سَلما</h3>
-                <p data-i18n="p.selma.meta">هویت بصری · سلامت زنان</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="work-row" href="#contact">
-              <img src="./assets/projects/cabine-mark.jpg" alt="" width="700" height="687" loading="lazy" />
-              <div>
-                <h3 data-i18n="p.cabine.title">کابینو دیزاین</h3>
-                <p data-i18n="p.cabine.meta">لوگو و رنگ · کابینت و دکوراسیون</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="work-row" href="#contact">
-              <img src="./assets/projects/titi-logo.jpg" alt="" width="394" height="357" loading="lazy" />
-              <div>
-                <h3 data-i18n="p.titi.title">تی‌تی و نی‌نی</h3>
-                <p data-i18n="p.titi.meta">لوگو و رنگ · پوشاک کودک</p>
-              </div>
-            </a>
-          </li>
-        </ul>
-      </section>
+      <li data-reveal>
+        <a class="work-row" href="./work/zhoana.html">
+          <img src="./assets/projects/zhoana/hero.jpg" alt="" loading="lazy" />
+          <div>
+            <h3 data-i18n="p.zhoana.title">ژوانا</h3>
+            <p data-i18n="p.zhoana.meta">لوگو و هویت · گلخانه و کافه</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
 
-      <section class="case" id="iraten">
-        <div class="case-copy">
-          <p class="eyebrow" data-i18n="case.eyebrow">کیس کامل</p>
-          <h2 data-i18n="case.title">ایراتن</h2>
-          <p data-i18n="case.lede">
-            مینیمال و امروزی، پریمیوم — با اصالت و هویت ایرانی. ارائه لوگوتایپ‌های پیشنهادی.
-          </p>
-          <p class="meta" data-i18n="case.meta">شهریور ۱۴۰۵ · پنج اتود</p>
-        </div>
-        <div class="case-rail" tabindex="0">
-          <figure><img src="./assets/iraten/cover.jpg" alt="" loading="lazy" /><figcaption data-i18n="case.c0">جلد</figcaption></figure>
-          <figure><img src="./assets/iraten/mood.jpg" alt="" loading="lazy" /><figcaption data-i18n="case.c1">فضا</figcaption></figure>
-          <figure><img src="./assets/iraten/sketch-1.jpg" alt="" loading="lazy" /><figcaption data-i18n="case.c2">اتود ۱</figcaption></figure>
-          <figure><img src="./assets/iraten/sketch-2.jpg" alt="" loading="lazy" /><figcaption data-i18n="case.c3">اتود ۲</figcaption></figure>
-          <figure><img src="./assets/iraten/sketch-3.jpg" alt="" loading="lazy" /><figcaption data-i18n="case.c4">اتود ۳</figcaption></figure>
-          <figure><img src="./assets/iraten/sketch-4.jpg" alt="" loading="lazy" /><figcaption data-i18n="case.c5">اتود ۴</figcaption></figure>
-          <figure><img src="./assets/iraten/sketch-5.jpg" alt="" loading="lazy" /><figcaption data-i18n="case.c6">اتود ۵</figcaption></figure>
-        </div>
-      </section>
+      <li data-reveal>
+        <a class="work-row" href="./work/vanil.html">
+          <img src="./assets/projects/vanil/hero.jpg" alt="" loading="lazy" />
+          <div>
+            <h3 data-i18n="p.vanil.title">وانیل</h3>
+            <p data-i18n="p.vanil.meta">لوگو و هویت · شیرینی خانگی</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
 
-      <section class="about" id="about">
-        <figure class="about-media">
-          <img src="./assets/designer/portrait.jpeg" alt="محمد جواد کرمانی" width="1080" height="1080" loading="lazy" />
-        </figure>
-        <div class="about-copy">
-          <h2 data-i18n="about.title">درباره</h2>
-          <p data-i18n="about.body">
-            محمد جواد کرمانی، طراح لوگو و هویت بصری و دانشجوی کارشناسی گرافیک. این صفحه یک نمونه‌ی آزمایشی است، نه نسخه رسمی.
-          </p>
-        </div>
-      </section>
+      <li data-reveal>
+        <a class="work-row" href="./work/selma.html">
+          <img src="./assets/projects/selma/hero.jpg" alt="" loading="lazy" />
+          <div>
+            <h3 data-i18n="p.selma.title">سَلما</h3>
+            <p data-i18n="p.selma.meta">هویت بصری · سلامت زنان</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
 
-      <section class="contact" id="contact">
-        <h2 data-i18n="contact.title">بزنید به چت</h2>
-        <p data-i18n="contact.lede">خوشحال می‌شوم در شبکه‌های اجتماعی هم ببینمتان.</p>
-        <ul class="links">
-          <li><a href="https://jimdesign.ir" rel="noopener" target="_blank">jimdesign.ir</a></li>
-          <li><a href="https://instagram.com/jimdesign.ir" rel="noopener" target="_blank">instagram · jimdesign.ir</a></li>
-          <li><a href="https://t.me/jimdesign" rel="noopener" target="_blank">telegram · jimdesign</a></li>
-          <li><span>linkedin · m.javad kermani</span></li>
-        </ul>
-      </section>
-    </main>
+      <li data-reveal>
+        <a class="work-row" href="./work/cabine.html">
+          <img src="./assets/projects/cabine/hero.jpg" alt="" loading="lazy" />
+          <div>
+            <h3 data-i18n="p.cabine.title">کابینو دیزاین</h3>
+            <p data-i18n="p.cabine.meta">لوگو و رنگ · کابینت</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
 
-    <footer class="foot">
-      <span>Jim Design</span>
-      <span data-i18n="foot.note">نمونه‌ی ایده‌پردازی — بدون تغییر روی اسکفولد Payload</span>
-    </footer>
+      <li data-reveal>
+        <a class="work-row" href="./work/titi.html">
+          <img src="./assets/projects/titi/hero.jpg" alt="" loading="lazy" />
+          <div>
+            <h3 data-i18n="p.titi.title">تی‌تی و نی‌نی</h3>
+            <p data-i18n="p.titi.meta">لوگو و رنگ · پوشاک کودک</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
 
-    <script src="./app.js" type="module"></script>
-  </body>
+      <li data-reveal>
+        <a class="work-row" href="./work/iraten.html">
+          <img src="./assets/iraten/mood.jpg" alt="" loading="lazy" />
+          <div>
+            <h3 data-i18n="p.iraten.title">ایراتن</h3>
+            <p data-i18n="p.iraten.meta">هویت بصری · لوگوتایپ</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+
+    </ul>
+  </section>
+
+  <section class="section section-narrow featured" data-reveal>
+    <figure class="featured-media"><img src="./assets/iraten/cover.jpg" alt="" loading="lazy" /></figure>
+    <div>
+      <p class="eyebrow" data-i18n="home.featEyebrow">کیس ویژه</p>
+      <h2 data-i18n="home.featTitle">ایراتن</h2>
+      <p class="sub" data-i18n="home.featBody">پنج اتود لوگوتایپ برای برندی مینیمال، پریمیوم و ایرانی.</p>
+      <div class="cta-row"><a class="btn btn-ghost" href="./work/iraten.html" data-i18n="home.featCta">باز کردن کیس</a></div>
+    </div>
+  </section>
+</main>
+
+  <footer class="foot">
+    <span>Jim Design</span>
+    <span data-i18n="foot.note">Jim Design · هویت بصری</span>
+  </footer>
+  <script src="./js/site.js" type="module"></script>
+</body>
 </html>
