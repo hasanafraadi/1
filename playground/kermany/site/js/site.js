@@ -45,7 +45,7 @@ const copy = {
     'p.vanil.body':
       'وانیل برای تمایز در بازار به لوگو و هویت بصری نیاز داشت. لوگوی تصویری از حرف «و» و فرم کیک ساخته شد؛ هویت روی بسته‌بندی شکلات دبی، پترن و فریم‌های محصول هم ادامه پیدا کرد.',
     'p.selma.title': 'سَلما',
-    'p.selma.meta': 'هویت بصری · سلامت زنان',
+    'p.selma.meta': 'لوگو، اپ و هویت بصری · سلامت زنان',
     'p.selma.tag': 'تعادل هورمون‌ها، تعادل زندگی',
     'p.selma.body':
       'سلما مجموعه تخصصی مراقبت سلامت زنان است که مسیر تعادل هورمونی و زندگی بهتر را در ایران و عراق همراهی می‌کند. در این پروژه از هوش مصنوعی برای ارتقای وجهه برند هم استفاده شد.',
@@ -149,6 +149,8 @@ const copy = {
 }
 
 function getLang() {
+  const fromDom = document.documentElement.lang
+  if (fromDom === 'en' || fromDom === 'fa') return fromDom
   try {
     return localStorage.getItem('jim-lang') === 'en' ? 'en' : 'fa'
   } catch (_) {
