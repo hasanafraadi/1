@@ -237,39 +237,65 @@ function setupReveal() {
   nodes.forEach((n) => io.observe(n))
 }
 
+let lenisInstance = null
+let setDrawerOpen = null
+
 function setupMenu() {
   const btn = document.getElementById('menuBtn')
   const drawer = document.getElementById('navDrawer')
   const close = document.getElementById('menuClose')
   if (!btn || !drawer) return
-  const setOpen = (open) => {
+
+  const setOpen = (open, { focus = true } = {}) => {
+    const wasOpen = drawer.classList.contains('is-open')
     drawer.classList.toggle('is-open', open)
     btn.setAttribute('aria-expanded', open ? 'true' : 'false')
     document.body.style.overflow = open ? 'hidden' : ''
+    if (open) {
+      drawer.removeAttribute('inert')
+      drawer.setAttribute('aria-hidden', 'false')
+      lenisInstance?.stop()
+      if (focus) close?.focus()
+    } else {
+      drawer.setAttribute('inert', '')
+      drawer.setAttribute('aria-hidden', 'true')
+      lenisInstance?.start()
+      if (focus && wasOpen) btn.focus()
+    }
   }
+
+  setDrawerOpen = setOpen
+  setOpen(false, { focus: false })
+
   btn.addEventListener('click', () => setOpen(!drawer.classList.contains('is-open')))
   close?.addEventListener('click', () => setOpen(false))
   drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)))
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false)
+  })
 }
 
 function setupMotion() {
   const gsap = window.gsap
   const ScrollTrigger = window.ScrollTrigger
   if (window.Lenis) {
-    const lenis = new window.Lenis({
+    lenisInstance = new window.Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     })
-    function raf(time) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-    requestAnimationFrame(raf)
     if (gsap && ScrollTrigger) {
-      lenis.on('scroll', ScrollTrigger.update)
-      gsap.ticker.add((time) => lenis.raf(time * 1000))
+      lenisInstance.on('scroll', ScrollTrigger.update)
+      gsap.ticker.add((time) => {
+        lenisInstance.raf(time * 1000)
+      })
       gsap.ticker.lagSmoothing(0)
+    } else {
+      function raf(time) {
+        lenisInstance.raf(time)
+        requestAnimationFrame(raf)
+      }
+      requestAnimationFrame(raf)
     }
   }
 
@@ -289,28 +315,27 @@ function setupMotion() {
   document.querySelectorAll('.world').forEach((card) => {
     const img = card.querySelector('img')
     if (!img) return
-    gsap.to(img, {
-      yPercent: 8,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: card,
-        scrub: true,
-        start: 'top bottom',
-        end: 'bottom top',
+    gsap.fromTo(
+      img,
+      { yPercent: -6 },
+      {
+        yPercent: 6,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: card,
+          scrub: true,
+          start: 'top bottom',
+          end: 'bottom top',
+        },
       },
-    })
+    )
   })
 }
 
 function toggleLang() {
   applyLang(getLang() === 'fa' ? 'en' : 'fa')
-  const drawerToggle = document.getElementById('langToggleDrawer')
-  if (drawerToggle) drawerToggle.textContent = getLang() === 'fa' ? 'EN' : 'فا'
-  const drawer = document.getElementById('navDrawer')
-  if (drawer?.classList.contains('is-open')) {
-    drawer.classList.remove('is-open')
-    document.getElementById('menuBtn')?.setAttribute('aria-expanded', 'false')
-    document.body.style.overflow = ''
+  if (setDrawerOpen && document.getElementById('navDrawer')?.classList.contains('is-open')) {
+    setDrawerOpen(false)
   }
 }
 
