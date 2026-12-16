@@ -257,7 +257,9 @@ function ScenePage({ onLost }) {
     };
 
     let scrollToken = 0;
+    let detachInterrupt = () => {};
     const jumpTo = (id, behavior) => {
+      detachInterrupt();
       const token = ++scrollToken;
       const target = chapters.find((item) => item.id === id) ?? chapters[0];
       const top = target.at * scrollMax();
@@ -271,14 +273,41 @@ function ScenePage({ onLost }) {
         window.scrollTo({ top, behavior: "auto" });
         return;
       }
+      let expected = start;
+      const stopForUser = () => {
+        if (scrollToken !== token) return;
+        scrollToken += 1;
+        lockRef.current = null;
+        detachInterrupt();
+      };
+      const onKey = (event) => {
+        if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+          stopForUser();
+        }
+      };
+      window.addEventListener("wheel", stopForUser, { passive: true });
+      window.addEventListener("touchmove", stopForUser, { passive: true });
+      window.addEventListener("keydown", onKey);
+      detachInterrupt = () => {
+        window.removeEventListener("wheel", stopForUser);
+        window.removeEventListener("touchmove", stopForUser);
+        window.removeEventListener("keydown", onKey);
+        detachInterrupt = () => {};
+      };
       const startTime = performance.now();
       const duration = Math.min(900, 280 + Math.abs(delta) * 0.12);
       const step = (now) => {
         if (token !== scrollToken) return;
+        if (Math.abs(window.scrollY - expected) > 1) {
+          stopForUser();
+          return;
+        }
         const t = Math.min(1, (now - startTime) / duration);
         const eased = t * t * (3 - 2 * t);
         window.scrollTo(0, start + delta * eased);
+        expected = window.scrollY;
         if (t < 1) requestAnimationFrame(step);
+        else detachInterrupt();
       };
       requestAnimationFrame(step);
     };
@@ -325,6 +354,7 @@ function ScenePage({ onLost }) {
     return () => {
       cancelled = true;
       scrollToken += 1;
+      detachInterrupt();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("popstate", onPop);
