@@ -1,0 +1,371 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  chapterFor,
+  chapters,
+  nav,
+  profile,
+  projectFor,
+  projects,
+} from "./content.js";
+import { makePanel } from "./panels.js";
+
+function canWebGL() {
+  try {
+    const probe = document.createElement("canvas");
+    return Boolean(probe.getContext("webgl2") || probe.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+function wantsScene() {
+  const wide = window.matchMedia("(min-width: 960px)").matches;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return wide && !reduced && canWebGL();
+}
+
+function useSceneMode() {
+  const [sceneMode, setSceneMode] = useState(wantsScene);
+  useEffect(() => {
+    const queries = [
+      window.matchMedia("(min-width: 960px)"),
+      window.matchMedia("(prefers-reduced-motion: reduce)"),
+    ];
+    const update = () => setSceneMode(wantsScene());
+    queries.forEach((query) => query.addEventListener("change", update));
+    return () => queries.forEach((query) => query.removeEventListener("change", update));
+  }, []);
+  return sceneMode;
+}
+
+function scrollMax() {
+  return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+}
+
+function readProgress() {
+  return Math.min(1, Math.max(0, window.scrollY / scrollMax()));
+}
+
+function hashFor(id) {
+  return id === "opening" ? "" : `#${id}`;
+}
+
+function idFromHash() {
+  const id = window.location.hash.replace("#", "");
+  return chapters.some((chapter) => chapter.id === id) ? id : "opening";
+}
+
+function TopNav({ chapter }) {
+  const workOn = Boolean(chapter.projectId);
+  return (
+    <header className="nav">
+      <a className="name" href="#opening">
+        {profile.name}
+      </a>
+      <nav className="nav-links" aria-label="Primary">
+        {nav.map((item) => {
+          const on = item.label === "Work" ? workOn : chapter.id === item.id;
+          return (
+            <a key={item.id} href={`#${item.id}`} aria-current={on ? "true" : undefined}>
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
+    </header>
+  );
+}
+
+function Progress({ chapter, progress }) {
+  return (
+    <footer className="progress">
+      <span className="progress-label">{chapter.label}</span>
+      <span
+        className="track"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(progress * 100)}
+        aria-valuetext={chapter.label}
+      >
+        <span className="fill" style={{ transform: `scaleX(${progress})` }} />
+      </span>
+    </footer>
+  );
+}
+
+function ProjectCopy({ project }) {
+  return (
+    <article className="copy project-copy">
+      <p className="eyebrow">
+        {project.number}
+        <span aria-hidden="true"> · </span>
+        {project.year}
+        <span aria-hidden="true"> · </span>
+        {project.discipline}
+      </p>
+      <h2>{project.title}</h2>
+      <dl>
+        <div>
+          <dt>Problem</dt>
+          <dd>{project.problem}</dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd>{project.role}</dd>
+        </div>
+        <div>
+          <dt>Result</dt>
+          <dd>{project.result}</dd>
+        </div>
+      </dl>
+    </article>
+  );
+}
+
+function IndexList() {
+  return (
+    <section className="copy index-copy">
+      <h2>Index</h2>
+      <ol className="index-list">
+        {projects.map((project) => (
+          <li key={project.id}>
+            <a href={`#${project.id}`}>
+              <span className="num">{project.number}</span>
+              <span>
+                <span className="row-title">{project.title}</span>
+                <span className="row-meta">
+                  {project.discipline} · {project.year}
+                </span>
+                <span className="row-problem">{project.problem}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Note() {
+  return (
+    <section className="copy note-copy">
+      <h2>Note</h2>
+      {profile.bio.map((line) => (
+        <p className="bio" key={line}>
+          {line}
+        </p>
+      ))}
+    </section>
+  );
+}
+
+function Opening() {
+  return <h1 className="sentence copy">{profile.sentence}</h1>;
+}
+
+function Plate({ kind }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const canvas = makePanel(kind);
+    canvas.className = "plate";
+    ref.current?.replaceChildren(canvas);
+  }, [kind]);
+  return <div className={`plate-wrap plate-${kind}`} ref={ref} />;
+}
+
+function modifiedClick(event) {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
+}
+
+function ScenePage({ onLost }) {
+  const canvasRef = useRef(null);
+  const progressRef = useRef(0);
+  const chapterRef = useRef(chapters[0]);
+  const lockRef = useRef(null);
+  const lostRef = useRef(onLost);
+  lostRef.current = onLost;
+  const [chapter, setChapter] = useState(chapters[0]);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    let scene = null;
+    let cancelled = false;
+    import("./scene.js")
+      .then(({ mountScene }) => {
+        if (cancelled) return;
+        scene = mountScene(canvas, {
+          getProgress: () => progressRef.current,
+          onLost: () => lostRef.current(),
+        });
+        if (cancelled) {
+          scene.dispose();
+          scene = null;
+        }
+      })
+      .catch(() => {
+        if (!cancelled) lostRef.current();
+      });
+
+    const applyChapter = (next, { syncHash }) => {
+      if (chapterRef.current.id !== next.id) {
+        chapterRef.current = next;
+        setChapter(next);
+      }
+      if (!syncHash || lockRef.current) return;
+      const desired = hashFor(next.id);
+      if (window.location.hash !== desired) {
+        const url = desired || `${window.location.pathname}${window.location.search}`;
+        window.history.replaceState(null, "", url);
+      }
+    };
+
+    const onScroll = () => {
+      const value = readProgress();
+      progressRef.current = value;
+      setProgress(value);
+      if (lockRef.current) {
+        const target = chapters.find((item) => item.id === lockRef.current.id);
+        const distance = Math.abs(value - target.at);
+        if (distance < 0.02 || distance > lockRef.current.distance + 0.04) lockRef.current = null;
+        else lockRef.current.distance = Math.min(lockRef.current.distance, distance);
+      }
+      applyChapter(chapterFor(value), { syncHash: !lockRef.current });
+    };
+
+    const jumpTo = (id, behavior) => {
+      const target = chapters.find((item) => item.id === id) ?? chapters[0];
+      window.scrollTo({ top: target.at * scrollMax(), behavior });
+    };
+
+    const onPop = () => {
+      lockRef.current = null;
+      jumpTo(idFromHash(), "auto");
+    };
+
+    const starting = idFromHash();
+    if (starting !== "opening") {
+      lockRef.current = { id: starting, distance: Infinity };
+      jumpTo(starting, "auto");
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("popstate", onPop);
+
+    const onClick = (event) => {
+      const link = event.target.closest("a[href^='#']");
+      if (!link || modifiedClick(event)) return;
+      const id = link.getAttribute("href").slice(1);
+      if (!chapters.some((item) => item.id === id)) return;
+      event.preventDefault();
+      lockRef.current = { id, distance: Infinity };
+      const url = hashFor(id) || `${window.location.pathname}${window.location.search}`;
+      window.history.pushState(null, "", url);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      jumpTo(id, reduce ? "auto" : "smooth");
+    };
+    document.addEventListener("click", onClick);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("popstate", onPop);
+      document.removeEventListener("click", onClick);
+      scene?.dispose();
+      scene = null;
+    };
+  }, []);
+
+  const project = projectFor(chapter);
+  const slot = project ? "project" : chapter.id;
+
+  return (
+    <div
+      className="scene-root"
+      data-mode="scene"
+      data-chapter={chapter.id}
+      data-progress={progress.toFixed(3)}
+    >
+      <canvas ref={canvasRef} className="scene" aria-hidden="true" />
+      <div className="overlay">
+        <TopNav chapter={chapter} />
+        <main className="stage" data-slot={slot}>
+          {chapter.id === "opening" && <Opening />}
+          {project && <ProjectCopy project={project} />}
+          {chapter.id === "index" && <IndexList />}
+          {chapter.id === "note" && <Note />}
+        </main>
+        <Progress chapter={chapter} progress={progress} />
+      </div>
+      <div className="runway" aria-hidden="true" />
+    </div>
+  );
+}
+
+function DocumentPage() {
+  const [chapter, setChapter] = useState(chapters[0]);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const nodes = chapters
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+    const onScroll = () => setProgress(readProgress());
+    onScroll();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const hit = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!hit) return;
+        const next = chapters.find((item) => item.id === hit.target.id);
+        if (next) setChapter(next);
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.25, 0.5] },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  return (
+    <div
+      className="page-root"
+      data-mode="page"
+      data-chapter={chapter.id}
+      data-progress={progress.toFixed(3)}
+    >
+      <TopNav chapter={chapter} />
+      <main>
+        <section id="opening" className="sheet hero">
+          <Opening />
+        </section>
+        {projects.map((project) => (
+          <section id={project.id} key={project.id} className="sheet project-sheet">
+            <Plate kind={project.panel} />
+            <ProjectCopy project={project} />
+          </section>
+        ))}
+        <section id="index" className="sheet">
+          <IndexList />
+        </section>
+        <section id="note" className="sheet">
+          <Note />
+        </section>
+      </main>
+      <Progress chapter={chapter} progress={progress} />
+    </div>
+  );
+}
+
+export default function App() {
+  const sceneMode = useSceneMode();
+  const [lost, setLost] = useState(false);
+  if (sceneMode && !lost) return <ScenePage onLost={() => setLost(true)} />;
+  return <DocumentPage />;
+}
