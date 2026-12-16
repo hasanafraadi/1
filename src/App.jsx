@@ -256,9 +256,31 @@ function ScenePage({ onLost }) {
       applyChapter(chapterFor(value), { writeHash: !lockRef.current });
     };
 
+    let scrollToken = 0;
     const jumpTo = (id, behavior) => {
+      const token = ++scrollToken;
       const target = chapters.find((item) => item.id === id) ?? chapters[0];
-      window.scrollTo({ top: target.at * scrollMax(), behavior });
+      const top = target.at * scrollMax();
+      if (behavior !== "smooth") {
+        window.scrollTo({ top, behavior: "auto" });
+        return;
+      }
+      const start = window.scrollY;
+      const delta = top - start;
+      if (Math.abs(delta) < 1) {
+        window.scrollTo({ top, behavior: "auto" });
+        return;
+      }
+      const startTime = performance.now();
+      const duration = Math.min(900, 280 + Math.abs(delta) * 0.12);
+      const step = (now) => {
+        if (token !== scrollToken) return;
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = t * t * (3 - 2 * t);
+        window.scrollTo(0, start + delta * eased);
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
     };
 
     const onPop = () => {
@@ -283,8 +305,10 @@ function ScenePage({ onLost }) {
       const target = chapters.find((item) => item.id === id);
       const distance = Math.abs(readProgress() - target.at);
       if (distance < 0.02) {
-        lockRef.current = null;
+        lockRef.current = { id, distance: Infinity };
         syncHash(id);
+        jumpTo(id, "auto");
+        onScroll();
         return;
       }
       lockRef.current = { id, distance: Infinity };
@@ -300,6 +324,7 @@ function ScenePage({ onLost }) {
 
     return () => {
       cancelled = true;
+      scrollToken += 1;
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("popstate", onPop);
