@@ -55,6 +55,31 @@ function idFromHash() {
   return chapters.some((chapter) => chapter.id === id) ? id : "opening";
 }
 
+function syncHash(id) {
+  const desired = hashFor(id);
+  if (window.location.hash === desired) return;
+  const url = desired || `${window.location.pathname}${window.location.search}`;
+  window.history.replaceState(null, "", url);
+}
+
+function chapterInView() {
+  const mark = window.innerHeight * 0.42;
+  let closest = chapters[0];
+  let closestDistance = Infinity;
+  for (const item of chapters) {
+    const node = document.getElementById(item.id);
+    if (!node) continue;
+    const box = node.getBoundingClientRect();
+    if (box.top <= mark && box.bottom >= mark) return item;
+    const distance = box.bottom < mark ? mark - box.bottom : box.top - mark;
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closest = item;
+    }
+  }
+  return closest;
+}
+
 function TopNav({ chapter }) {
   const workOn = Boolean(chapter.projectId);
   return (
@@ -209,17 +234,13 @@ function ScenePage({ onLost }) {
         if (!cancelled) lostRef.current();
       });
 
-    const applyChapter = (next, { syncHash }) => {
+    const applyChapter = (next, { writeHash }) => {
       if (chapterRef.current.id !== next.id) {
         chapterRef.current = next;
         setChapter(next);
       }
-      if (!syncHash || lockRef.current) return;
-      const desired = hashFor(next.id);
-      if (window.location.hash !== desired) {
-        const url = desired || `${window.location.pathname}${window.location.search}`;
-        window.history.replaceState(null, "", url);
-      }
+      if (!writeHash || lockRef.current) return;
+      syncHash(next.id);
     };
 
     const onScroll = () => {
@@ -232,7 +253,7 @@ function ScenePage({ onLost }) {
         if (distance < 0.02 || distance > lockRef.current.distance + 0.04) lockRef.current = null;
         else lockRef.current.distance = Math.min(lockRef.current.distance, distance);
       }
-      applyChapter(chapterFor(value), { syncHash: !lockRef.current });
+      applyChapter(chapterFor(value), { writeHash: !lockRef.current });
     };
 
     const jumpTo = (id, behavior) => {
@@ -246,12 +267,11 @@ function ScenePage({ onLost }) {
     };
 
     const starting = idFromHash();
-    if (starting !== "opening") {
-      lockRef.current = { id: starting, distance: Infinity };
-      jumpTo(starting, "auto");
-    }
+    lockRef.current = { id: starting, distance: Infinity };
+    jumpTo(starting, "auto");
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     window.addEventListener("popstate", onPop);
 
     const onClick = (event) => {
@@ -260,9 +280,19 @@ function ScenePage({ onLost }) {
       const id = link.getAttribute("href").slice(1);
       if (!chapters.some((item) => item.id === id)) return;
       event.preventDefault();
+      const target = chapters.find((item) => item.id === id);
+      const distance = Math.abs(readProgress() - target.at);
+      if (distance < 0.02) {
+        lockRef.current = null;
+        syncHash(id);
+        return;
+      }
       lockRef.current = { id, distance: Infinity };
-      const url = hashFor(id) || `${window.location.pathname}${window.location.search}`;
-      window.history.pushState(null, "", url);
+      const desired = hashFor(id);
+      if (window.location.hash !== desired) {
+        const url = desired || `${window.location.pathname}${window.location.search}`;
+        window.history.pushState(null, "", url);
+      }
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       jumpTo(id, reduce ? "auto" : "smooth");
     };
@@ -271,6 +301,7 @@ function ScenePage({ onLost }) {
     return () => {
       cancelled = true;
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       window.removeEventListener("popstate", onPop);
       document.removeEventListener("click", onClick);
       scene?.dispose();
@@ -309,27 +340,20 @@ function DocumentPage() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const nodes = chapters
-      .map((item) => document.getElementById(item.id))
-      .filter(Boolean);
-    const onScroll = () => setProgress(readProgress());
-    onScroll();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const hit = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!hit) return;
-        const next = chapters.find((item) => item.id === hit.target.id);
-        if (next) setChapter(next);
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.25, 0.5] },
-    );
-    nodes.forEach((node) => observer.observe(node));
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const node = document.getElementById(idFromHash());
+    node?.scrollIntoView({ block: "start", behavior: "auto" });
+    const measure = () => {
+      setProgress(readProgress());
+      const next = chapterInView();
+      setChapter((prev) => (prev.id === next.id ? prev : next));
+      syncHash(next.id);
+    };
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 

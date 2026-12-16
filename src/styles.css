@@ -312,11 +312,9 @@ dd {
 }
 
 .plate-wrap {
-  width: min(100%, 560px);
+  width: min(100%, 560px, calc(68svh * 1024 / 1365));
   aspect-ratio: 1024 / 1365;
-  max-height: 68svh;
   background: #0c1210;
-  overflow: hidden;
 }
 
 .plate-ferry {
