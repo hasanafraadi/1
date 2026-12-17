@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hasan Afradi</title>
+  <meta name="description" content="Hasan Afradi designs interfaces and the printed matter that sits beside them.">
+  <meta name="theme-color" content="#e4dfd4">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <!-- Placeholder identity and three fictional projects. Replace the biography, contact, and project copy with Hasan Afradi's own. -->
+</head>
+<body>
+  <header class="nav">
+    <a class="name" href="/">Hasan Afradi</a>
+    <nav class="nav-links" aria-label="Portfolio">
+      <ol class="index">
+        <li><a href="/projects/harbor-index">01<span class="sr"> Harbor Index</span></a></li>
+        <li><a href="/projects/night-market">02<span class="sr"> Night Market</span></a></li>
+        <li><a href="/projects/kiln-notes">03<span class="sr"> Kiln Notes</span></a></li>
+      </ol>
+      <a href="/about" data-about>About</a>
+      <a href="mailto:hasan@afradi.com">Contact</a>
+    </nav>
+  </header>
+
+  <div id="home">
+    <div class="frame">
+      <p class="lede">Designs interfaces, and the printed matter that sits beside them. Tehran.</p>
+
+      <div class="stage">
+        <div class="stack" id="stack">
+          <div class="edge edge-2" aria-hidden="true"></div>
+          <div class="edge edge-1" aria-hidden="true"></div>
+
+          <article class="sheet is-active" data-slug="harbor-index" data-title="Harbor Index" data-index="01">
+            <div class="copy">
+              <p class="kicker"><span class="num">01</span><span>Wayfinding</span></p>
+              <h1 tabindex="-1">Harbor Index</h1>
+              <p class="summary">A dockside timetable for a city ferry, large enough to read in weather.</p>
+              <p class="meta"><span>2024</span><span>Identity and interface</span></p>
+              <a class="url" href="/projects/harbor-index">/projects/harbor-index</a>
+            </div>
+            <div class="actions">
+              <button type="button" data-dir="-1">Previous</button>
+              <button type="button" data-close>Close</button>
+              <button type="button" data-dir="1">Next</button>
+            </div>
+          </article>
+
+          <article class="sheet" data-slug="night-market" data-title="Night Market" data-index="02">
+            <div class="copy">
+              <p class="kicker"><span class="num">02</span><span>Product</span></p>
+              <h1 tabindex="-1">Night Market</h1>
+              <p class="summary">A stall map for an evening market, organized around the hour the lights turn on.</p>
+              <p class="meta"><span>2025</span><span>Product design</span></p>
+              <a class="url" href="/projects/night-market">/projects/night-market</a>
+            </div>
+            <div class="actions">
+              <button type="button" data-dir="-1">Previous</button>
+              <button type="button" data-close>Close</button>
+              <button type="button" data-dir="1">Next</button>
+            </div>
+          </article>
+
+          <article class="sheet" data-slug="kiln-notes" data-title="Kiln Notes" data-index="03">
+            <div class="copy">
+              <p class="kicker"><span class="num">03</span><span>Editorial</span></p>
+              <h1 tabindex="-1">Kiln Notes</h1>
+              <p class="summary">A firing log for a small ceramics studio, meant to be used with clay on the hands.</p>
+              <p class="meta"><span>2023</span><span>Site and editorial system</span></p>
+              <a class="url" href="/projects/kiln-notes">/projects/kiln-notes</a>
+            </div>
+            <div class="actions">
+              <button type="button" data-dir="-1">Previous</button>
+              <button type="button" data-close>Close</button>
+              <button type="button" data-dir="1">Next</button>
+            </div>
+          </article>
+
+          <div class="cover" id="cover">
+            <div class="half half-left" aria-hidden="true">
+              <div class="face">
+                <p class="face-name">Harbor Index</p>
+                <span class="perf"></span>
+                <p class="face-num">01</p>
+              </div>
+            </div>
+            <div class="half half-right" aria-hidden="true">
+              <div class="face">
+                <p class="face-name">Harbor Index</p>
+                <span class="perf"></span>
+                <p class="face-num">01</p>
+              </div>
+            </div>
+            <div class="guide" aria-hidden="true"></div>
+            <button class="seam" id="seam" type="button" aria-label="Hold or click to open Harbor Index">
+              <span class="seam-progress" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <p class="hint" id="hint">
+          <span class="for-fine">Hold the seam, or click.</span>
+          <span class="for-coarse">Tap the seam to open.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <article id="about" class="about" hidden>
+    <h1>Hasan Afradi</h1>
+    <p>Hasan Afradi designs interfaces and the printed pieces that sit beside them. He lives in Tehran and prefers work that stays clear when the screen is put away.</p>
+    <p>For a new project, write to <a href="mailto:hasan@afradi.com">hasan@afradi.com</a>.</p>
+  </article>
+
+  <p class="sr" id="live" aria-live="polite"></p>
+
+  <noscript>
+    <section class="noscript">
+      <h1>Hasan Afradi</h1>
+      <p>Designs interfaces, and the printed matter that sits beside them. Tehran.</p>
+      <article>
+        <h2>Harbor Index</h2>
+        <p>A dockside timetable for a city ferry, large enough to read in weather. 2024. Identity and interface.</p>
+        <a href="/projects/harbor-index">/projects/harbor-index</a>
+      </article>
+      <article>
+        <h2>Night Market</h2>
+        <p>A stall map for an evening market, organized around the hour the lights turn on. 2025. Product design.</p>
+        <a href="/projects/night-market">/projects/night-market</a>
+      </article>
+      <article>
+        <h2>Kiln Notes</h2>
+        <p>A firing log for a small ceramics studio, meant to be used with clay on the hands. 2023. Site and editorial system.</p>
+        <a href="/projects/kiln-notes">/projects/kiln-notes</a>
+      </article>
+    </section>
+  </noscript>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>
