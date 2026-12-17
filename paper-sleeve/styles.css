@@ -145,6 +145,7 @@ button {
   align-items: center;
   min-height: calc(100svh - 3.25rem);
   padding: 1.5rem 2rem 2.25rem;
+  overflow-x: clip;
 }
 
 .lede {
@@ -163,7 +164,6 @@ button {
   align-items: center;
   gap: 1.15rem;
   max-width: 100%;
-  overflow-x: clip;
 }
 
 .stack {

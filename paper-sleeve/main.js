@@ -14,9 +14,9 @@
 
   var index = 0;
   var holding = false;
-  var openedByHold = false;
   var holdRaf = 0;
   var holdStart = 0;
+  var swallowClick = false;
 
   function cleanPath(path) {
     var value = path || "/";
@@ -52,7 +52,24 @@
     faceNames.forEach(function (node) { node.textContent = title; });
     faceNums.forEach(function (node) { node.textContent = numeral; });
     seam.setAttribute("aria-label", "Hold or click to open " + title);
-    seam.setAttribute("aria-expanded", stack.classList.contains("is-open") ? "true" : "false");
+  }
+
+  function syncSeam(open) {
+    seam.inert = open;
+    seam.tabIndex = open ? -1 : 0;
+    seam.setAttribute("aria-hidden", open ? "true" : "false");
+    seam.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function cancelHold() {
+    holding = false;
+    cancelAnimationFrame(holdRaf);
+    stack.classList.remove("is-holding");
+  }
+
+  function armClickSwallow() {
+    swallowClick = true;
+    setTimeout(function () { swallowClick = false; }, 500);
   }
 
   function syncSheets(open) {
@@ -87,18 +104,17 @@
   function apply(route, options) {
     var opts = options || {};
     var view = route.view;
+    cancelHold();
     if (typeof route.index === "number") index = route.index;
 
     if (view === "about") {
       home.hidden = true;
       about.hidden = false;
       stack.classList.remove("is-open");
-      stack.classList.remove("is-holding");
       if (opts.push) history.pushState({ view: "about", index: index }, "", "/about");
     } else if (view === "project") {
       home.hidden = false;
       about.hidden = true;
-      var already = stack.classList.contains("is-open") && sheets[index].classList.contains("is-active");
       sheets.forEach(function (sheet, i) {
         sheet.classList.toggle("is-active", i === index);
         sheet.classList.remove("is-advancing");
@@ -106,19 +122,18 @@
       paintCover(index);
       if (opts.instant) stack.classList.add("no-motion");
       stack.classList.add("is-open");
+      if (opts.instant) void stack.offsetWidth;
       hint.hidden = true;
       if (opts.advance && !opts.instant) {
         void sheets[index].offsetWidth;
         sheets[index].classList.add("is-advancing");
       }
       if (opts.instant) {
-        requestAnimationFrame(function () { stack.classList.remove("no-motion"); });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { stack.classList.remove("no-motion"); });
+        });
       }
       if (opts.push) history.pushState({ view: "project", index: index }, "", projectPath(index));
-      if (opts.focus && !already) {
-        var heading = sheets[index].querySelector("h1");
-        if (heading) heading.focus({ preventScroll: true });
-      }
       live.textContent = sheets[index].getAttribute("data-title");
     } else {
       home.hidden = false;
@@ -128,18 +143,26 @@
         sheet.classList.remove("is-advancing");
       });
       stack.classList.remove("is-open");
-      stack.classList.remove("is-holding");
       stack.style.setProperty("--tear", "0");
       hint.hidden = false;
       paintCover(index);
       if (opts.push) history.pushState({ view: "home", index: index }, "", "/");
-      if (opts.focus) seam.focus({ preventScroll: true });
     }
 
-    syncSheets(stack.classList.contains("is-open"));
+    var open = stack.classList.contains("is-open");
+    syncSheets(open);
+    syncSeam(open);
     paintCover(index);
     setNav(view);
     setTitle(view);
+    if (opts.focus) {
+      if (view === "project") {
+        var heading = sheets[index].querySelector("h1");
+        if (heading) heading.focus({ preventScroll: true });
+      } else if (view === "home") {
+        seam.focus({ preventScroll: true });
+      }
+    }
   }
 
   function step(dir) {
@@ -151,7 +174,6 @@
     if (event.button !== 0) return;
     if (stack.classList.contains("is-open")) return;
     holding = true;
-    openedByHold = false;
     holdStart = performance.now();
     stack.classList.add("is-holding");
     if (seam.setPointerCapture) seam.setPointerCapture(event.pointerId);
@@ -162,8 +184,7 @@
       stack.style.setProperty("--tear", progress.toFixed(3));
       if (progress >= 1) {
         holding = false;
-        openedByHold = true;
-        stack.classList.remove("is-holding");
+        armClickSwallow();
         apply({ view: "project", index: index }, { push: true, focus: true });
         return;
       }
@@ -185,10 +206,6 @@
   seam.addEventListener("contextmenu", function (event) { event.preventDefault(); });
 
   seam.addEventListener("click", function () {
-    if (openedByHold) {
-      openedByHold = false;
-      return;
-    }
     if (stack.classList.contains("is-open")) return;
     apply({ view: "project", index: index }, { push: true, focus: true });
   });
@@ -205,8 +222,15 @@
   });
 
   document.addEventListener("click", function (event) {
+    if (swallowClick) {
+      swallowClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     var link = event.target.closest("a[href]");
-    if (!link) return;
+    if (!link || (link.target && link.target !== "_self")) return;
     var url;
     try { url = new URL(link.href, location.origin); } catch (error) { return; }
     if (url.origin !== location.origin) return;
@@ -215,6 +239,10 @@
     var route = routeFromPath(path);
     if (route.missing) return;
     if (route.view === "project" && stack.classList.contains("is-open") && route.index === index && path === cleanPath(location.pathname)) {
+      event.preventDefault();
+      return;
+    }
+    if (route.view === "about" && cleanPath(location.pathname) === "/about") {
       event.preventDefault();
       return;
     }
@@ -229,9 +257,10 @@
       advance: route.view === "project" && openAlready,
       focus: true
     });
-  });
+  }, true);
 
   window.addEventListener("keydown", function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat) return;
     if (event.key === "Escape" && stack.classList.contains("is-open")) {
       apply({ view: "home", index: index }, { push: true, focus: true });
       return;
@@ -255,7 +284,7 @@
     history.replaceState(
       { view: initial.view, index: initial.index },
       "",
-      cleanPath(location.pathname)
+      cleanPath(location.pathname) + location.search + location.hash
     );
     apply(initial, { push: false, instant: true, focus: false });
   }
