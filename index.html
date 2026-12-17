@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hasan Afradi</title>
+    <meta
+      name="description"
+      content="Hasan Afradi designs rooms, signs, and printed matter for public places."
+    />
+    <meta name="theme-color" content="#e3dfd6" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to work</a>
+    <header class="nav">
+      <h1><a class="brand" href="?work=lantern-yard">Hasan Afradi</a></h1>
+      <button type="button" id="open-note">Note</button>
+    </header>
+    <div class="topline">
+      <p class="identity">Rooms, signs, and printed matter.</p>
+      <p class="hint">
+        <span class="hint-stack">Move between the four works</span>
+      </p>
+      <p class="count" id="count">01 / 04</p>
+      <div class="stepper">
+        <button type="button" id="prev">Previous</button>
+        <button type="button" id="next">Next</button>
+      </div>
+    </div>
+    <main id="work">
+      <div class="layout">
+        <nav class="rail" aria-label="Projects">
+          <a href="?work=lantern-yard"><span class="num">01</span><span class="rail-name">Lantern Yard</span></a>
+          <a href="?work=salt-ledger"><span class="num">02</span><span class="rail-name">Salt Ledger</span></a>
+          <a href="?work=margin-press"><span class="num">03</span><span class="rail-name">Margin Press</span></a>
+          <a href="?work=low-bridge"><span class="num">04</span><span class="rail-name">Low Bridge</span></a>
+        </nav>
+        <div class="stage" id="stage">
+          <div class="wheel" id="wheel"></div>
+          <p class="hint-gesture">Scroll or drag</p>
+        </div>
+        <!-- Placeholder identity and four fictional projects for Hasan Afradi. -->
+        <div class="stack">
+          <div class="stack-scroller" id="stack">
+            <article class="stack-card" id="lantern-yard" data-slug="lantern-yard" data-year="2023" data-discipline="Courtyard lighting">
+              <p class="kicker">01 · 2023 · Courtyard lighting</p>
+              <h2>Lantern Yard</h2>
+              <p class="summary">A court behind a reading room, lit from below the eye. After dusk the path is the only bright line.</p>
+              <a class="open" href="?work=lantern-yard">Open this work <span class="path">?work=lantern-yard</span></a>
+            </article>
+            <article class="stack-card" id="salt-ledger" data-slug="salt-ledger" data-year="2024" data-discipline="Editorial system">
+              <p class="kicker">02 · 2024 · Editorial system</p>
+              <h2>Salt Ledger</h2>
+              <p class="summary">Type and paper for a coastal archive. Each page holds a tide, a name, and the hand that filed it.</p>
+              <a class="open" href="?work=salt-ledger">Open this work <span class="path">?work=salt-ledger</span></a>
+            </article>
+            <article class="stack-card" id="margin-press" data-slug="margin-press" data-year="2022" data-discipline="Publishing room">
+              <p class="kicker">03 · 2022 · Publishing room</p>
+              <h2>Margin Press</h2>
+              <p class="summary">A mark and tables for a press that prints only the notes left in other books' margins.</p>
+              <a class="open" href="?work=margin-press">Open this work <span class="path">?work=margin-press</span></a>
+            </article>
+            <article class="stack-card" id="low-bridge" data-slug="low-bridge" data-year="2025" data-discipline="Wayfinding">
+              <p class="kicker">04 · 2025 · Wayfinding</p>
+              <h2>Low Bridge</h2>
+              <p class="summary">Signs for a footbridge that floods. Letters grow heavier as the water rises, then leave the wall.</p>
+              <a class="open" href="?work=low-bridge">Open this work <span class="path">?work=low-bridge</span></a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </main>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+    <dialog id="note" aria-labelledby="note-title">
+      <h2 id="note-title">Note</h2>
+      <p>
+        Hasan Afradi is an independent designer of rooms, signs, and printed matter for public places.
+        The work is done alone, and it is slow on purpose.
+      </p>
+      <form method="dialog">
+        <button type="submit">Close</button>
+      </form>
+    </dialog>
+    <script src="wheel.js"></script>
+  </body>
+</html>
