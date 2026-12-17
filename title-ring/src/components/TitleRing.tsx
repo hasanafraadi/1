@@ -160,8 +160,7 @@ export function TitleRing({ projects, index, onChange }: Props) {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
     if (event.buttons === 0) {
-      dragRef.current = null;
-      setDragging(false);
+      endGesture(event, false);
       return;
     }
     const el = stageRef.current;
@@ -199,17 +198,13 @@ export function TitleRing({ projects, index, onChange }: Props) {
     setAngle(angleRef.current);
   };
 
-  const finishDrag = (event: React.PointerEvent) => {
-    const drag = dragRef.current;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-    dragRef.current = null;
-    setDragging(false);
-    releaseClickSuppression(suppressClick);
-    if (!drag.moved) {
-      const picked = titleIndexAt(event.clientX, event.clientY, stageRef.current);
-      if (picked != null) onChangeRef.current(picked);
-      return;
-    }
+  const focusTitle = (next: number) => {
+    requestAnimationFrame(() => {
+      stageRef.current?.querySelectorAll<HTMLButtonElement>("button[role='radio']")[next]?.focus();
+    });
+  };
+
+  const settleToNearest = () => {
     const snapped = indexFromAngle(angleRef.current, count);
     const target = nearestAngle(angleRef.current, -snapped * step);
     animateTo(target);
@@ -217,6 +212,31 @@ export function TitleRing({ projects, index, onChange }: Props) {
       committedRef.current = snapped;
       onChangeRef.current(snapped);
     }
+    focusTitle(snapped);
+  };
+
+  const endGesture = (event: React.PointerEvent, cancelled: boolean) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    setDragging(false);
+    releaseClickSuppression(suppressClick);
+    if (cancelled) {
+      if (drag.moved) {
+        const base = committedRef.current == null ? -step / 2 : -committedRef.current * step;
+        animateTo(nearestAngle(angleRef.current, base));
+      }
+      return;
+    }
+    if (!drag.moved) {
+      const picked = titleIndexAt(event.clientX, event.clientY, stageRef.current);
+      if (picked != null) {
+        onChangeRef.current(picked);
+        focusTitle(picked);
+      }
+      return;
+    }
+    settleToNearest();
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {
@@ -259,8 +279,8 @@ export function TitleRing({ projects, index, onChange }: Props) {
       aria-describedby="ring-help"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
-      onPointerUp={finishDrag}
-      onPointerCancel={finishDrag}
+      onPointerUp={(event) => endGesture(event, false)}
+      onPointerCancel={(event) => endGesture(event, true)}
       onKeyDown={onKeyDown}
     >
       {box ? (

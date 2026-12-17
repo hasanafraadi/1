@@ -56,9 +56,7 @@ export function TitlePicker({ projects, index, onChange }: Props) {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
     if (event.buttons === 0) {
-      dragRef.current = null;
-      setDragging(false);
-      setOffset(0);
+      endGesture(event, false);
       return;
     }
     const dy = event.clientY - drag.startY;
@@ -67,7 +65,13 @@ export function TitlePicker({ projects, index, onChange }: Props) {
     if (Math.abs(dy) >= 6) setDragging(true);
   };
 
-  const finish = (event: React.PointerEvent) => {
+  const focusTitle = (next: number) => {
+    requestAnimationFrame(() => {
+      stageRef.current?.querySelectorAll<HTMLButtonElement>("button[role='radio']")[next]?.focus();
+    });
+  };
+
+  const endGesture = (event: React.PointerEvent, cancelled: boolean) => {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
     dragRef.current = null;
@@ -75,13 +79,17 @@ export function TitlePicker({ projects, index, onChange }: Props) {
     setDragging(false);
     setOffset(0);
     releaseClickSuppression(suppressClick);
-    if (Math.abs(dy) <= 6) {
-      const picked = titleIndexAt(event.clientX, event.clientY, stageRef.current);
-      if (picked != null) onChange(picked);
+    if (cancelled || Math.abs(dy) > 6) {
+      if (!cancelled && dy <= -36) stepTo(1);
+      else if (!cancelled && dy >= 36) stepTo(-1);
+      if (!cancelled && Math.abs(dy) >= 36 && indexRef.current != null) focusTitle(indexRef.current);
       return;
     }
-    if (dy <= -36) stepTo(1);
-    else if (dy >= 36) stepTo(-1);
+    const picked = titleIndexAt(event.clientX, event.clientY, stageRef.current);
+    if (picked != null) {
+      onChange(picked);
+      focusTitle(picked);
+    }
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {
@@ -122,8 +130,8 @@ export function TitlePicker({ projects, index, onChange }: Props) {
       aria-describedby="ring-help"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
-      onPointerUp={finish}
-      onPointerCancel={finish}
+      onPointerUp={(event) => endGesture(event, false)}
+      onPointerCancel={(event) => endGesture(event, true)}
       onKeyDown={onKeyDown}
     >
       <span className="picker-notch" aria-hidden="true" />
