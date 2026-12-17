@@ -18,6 +18,8 @@
   var holdStart = 0;
   var swallowClick = false;
   var suppressReleaseClick = false;
+  var activePointerId = null;
+  var swallowTimer = 0;
 
   function cleanPath(path) {
     var value = path || "/";
@@ -68,7 +70,9 @@
     stack.classList.remove("is-holding");
   }
 
-  function releasePointer() {
+  function releasePointer(event) {
+    if (activePointerId === null || event.pointerId !== activePointerId) return;
+    activePointerId = null;
     if (holding) {
       holding = false;
       cancelAnimationFrame(holdRaf);
@@ -78,7 +82,8 @@
     if (!suppressReleaseClick) return;
     suppressReleaseClick = false;
     swallowClick = true;
-    setTimeout(function () { swallowClick = false; }, 0);
+    clearTimeout(swallowTimer);
+    swallowTimer = setTimeout(function () { swallowClick = false; }, 700);
   }
 
   function syncSheets(open) {
@@ -182,6 +187,8 @@
   seam.addEventListener("pointerdown", function (event) {
     if (event.button !== 0) return;
     if (stack.classList.contains("is-open")) return;
+    if (activePointerId !== null) return;
+    activePointerId = event.pointerId;
     holding = true;
     holdStart = performance.now();
     stack.classList.add("is-holding");
@@ -225,6 +232,7 @@
   document.addEventListener("click", function (event) {
     if (swallowClick) {
       swallowClick = false;
+      clearTimeout(swallowTimer);
       event.preventDefault();
       event.stopPropagation();
       return;
