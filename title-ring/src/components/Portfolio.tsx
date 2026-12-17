@@ -4,7 +4,7 @@ import { person, projectPath, projects } from "../data";
 import { TitlePicker } from "./TitlePicker";
 import { TitleRing } from "./TitleRing";
 
-function useNarrow(query = "(max-width: 760px)") {
+function useNarrow(query = "(max-width: 760px), (max-height: 480px)") {
   const [narrow, setNarrow] = useState(() => window.matchMedia(query).matches);
   useEffect(() => {
     const media = window.matchMedia(query);
@@ -16,16 +16,17 @@ function useNarrow(query = "(max-width: 760px)") {
   return narrow;
 }
 
-export function Nav() {
+export function Nav({ absolute = false }: { absolute?: boolean }) {
+  const href = (id: string) => (absolute ? `/#${id}` : `#${id}`);
   return (
     <header className="nav">
-      <a className="brand" href="#work">
+      <a className="brand" href={href("work")}>
         {person.name}
       </a>
       <nav className="nav-links" aria-label="Page">
-        <a href="#work">Work</a>
-        <a href="#note">Note</a>
-        <a href="#contact">Contact</a>
+        <a href={href("work")}>Work</a>
+        <a href={href("note")}>Note</a>
+        <a href={href("contact")}>Contact</a>
       </nav>
     </header>
   );
@@ -37,14 +38,17 @@ export function Portfolio() {
   const narrow = useNarrow();
   const found = projects.findIndex((project) => project.slug === slug);
   const unknown = Boolean(slug) && found === -1;
-  const index = found === -1 ? 0 : found;
-  const project = projects[index];
+  const index = unknown ? null : Math.max(found, 0);
+  const project = index == null ? null : projects[index];
 
   useEffect(() => {
-    if (!slug && project && !unknown) {
-      navigate(projectPath(project.slug), { replace: true });
+    if (!slug && !unknown) {
+      navigate(
+        { pathname: projectPath(projects[0].slug), hash: window.location.hash },
+        { replace: true },
+      );
     }
-  }, [navigate, project, slug, unknown]);
+  }, [navigate, slug, unknown]);
 
   useEffect(() => {
     if (unknown || !project) {
@@ -78,7 +82,7 @@ export function Portfolio() {
               {narrow ? "Drag or tap a title." : "Scroll or drag to turn."}
             </p>
           </div>
-          <article className="reading" aria-live="polite" data-project={unknown ? "" : project.slug}>
+          <article className="reading" aria-live="polite" data-project={project?.slug ?? ""}>
             {unknown ? (
               <>
                 <h1>Not on the ring</h1>
@@ -93,16 +97,18 @@ export function Portfolio() {
               </>
             ) : (
               <>
-                <h1>{project.title}</h1>
+                <h1>{project?.title}</h1>
                 <p className="meta">
-                  <time dateTime={project.year}>{project.year}</time>
+                  <time dateTime={project?.year}>{project?.year}</time>
                   <span aria-hidden="true"> · </span>
-                  {project.role}
+                  {project?.role}
                 </p>
-                <p className="summary">{project.summary}</p>
-                <Link className="work-url" to={projectPath(project.slug)}>
-                  {projectPath(project.slug)}
-                </Link>
+                <p className="summary">{project?.summary}</p>
+                {project ? (
+                  <Link className="work-url" to={projectPath(project.slug)}>
+                    {projectPath(project.slug)}
+                  </Link>
+                ) : null}
               </>
             )}
           </article>
@@ -130,7 +136,7 @@ export function Portfolio() {
 export function NotFound() {
   return (
     <>
-      <Nav />
+      <Nav absolute />
       <main className="prose">
         <h1>Not on the ring</h1>
         <p className="summary">This page is not part of the portfolio.</p>

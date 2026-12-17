@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Project } from "../data";
 import {
   angularDistance,
@@ -11,9 +11,24 @@ import { useWheelStep } from "../use-wheel-step";
 
 type Props = {
   projects: Project[];
-  index: number;
+  index: number | null;
   onChange: (index: number) => void;
 };
+
+function releaseClickSuppression(flag: { current: boolean }) {
+  flag.current = true;
+  requestAnimationFrame(() => {
+    flag.current = false;
+  });
+}
+
+function titleIndexAt(x: number, y: number, stage: HTMLElement | null): number | null {
+  const hit = document.elementFromPoint(x, y);
+  const button = hit?.closest("button[role='radio']");
+  if (!button || !stage?.contains(button)) return null;
+  const index = [...stage.querySelectorAll("button[role='radio']")].indexOf(button);
+  return index >= 0 ? index : null;
+}
 
 const CENTER_Y = 0.5;
 
@@ -29,18 +44,19 @@ type Drag = {
 export function TitleRing({ projects, index, onChange }: Props) {
   const count = projects.length;
   const step = 360 / count;
+  const resting = index == null ? -step / 2 : -index * step;
   const stageRef = useRef<HTMLDivElement>(null);
-  const angleRef = useRef(-index * step);
-  const committedRef = useRef(index);
+  const angleRef = useRef(resting);
+  const committedRef = useRef<number | null>(index);
   const dragRef = useRef<Drag | null>(null);
   const cancelRef = useRef<() => void>(() => {});
   const animTargetRef = useRef<number | null>(null);
   const onChangeRef = useRef(onChange);
   const reducedRef = useRef(false);
   const suppressClick = useRef(false);
-  const [angle, setAngle] = useState(-index * step);
+  const [angle, setAngle] = useState(resting);
   const [dragging, setDragging] = useState(false);
-  const [box, setBox] = useState({ w: 640, h: 520 });
+  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
 
   onChangeRef.current = onChange;
 
@@ -75,7 +91,8 @@ export function TitleRing({ projects, index, onChange }: Props) {
   useEffect(() => {
     committedRef.current = index;
     if (dragRef.current) return;
-    const target = nearestAngle(angleRef.current, -index * step);
+    const base = index == null ? -step / 2 : -index * step;
+    const target = nearestAngle(angleRef.current, base);
     if (animTargetRef.current !== null && Math.abs(animTargetRef.current - target) < 1) return;
     if (Math.abs(angleRef.current - target) < 0.6) return;
     animateTo(target);
@@ -91,7 +108,7 @@ export function TitleRing({ projects, index, onChange }: Props) {
     return () => motion.removeEventListener("change", apply);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = stageRef.current;
     if (!el) return;
     const measure = () => {
@@ -108,7 +125,9 @@ export function TitleRing({ projects, index, onChange }: Props) {
 
   const stepTo = (direction: 1 | -1) => {
     if (dragRef.current) return;
-    const next = mod(committedRef.current + direction, count);
+    const current = committedRef.current;
+    const next =
+      current == null ? (direction > 0 ? 0 : count - 1) : mod(current + direction, count);
     committedRef.current = next;
     onChangeRef.current(next);
   };
@@ -124,8 +143,9 @@ export function TitleRing({ projects, index, onChange }: Props) {
     return Math.atan2(dy, dx) - Math.PI / 2;
   };
 
-  const onPointerDown = (event: React.PointerEvent) => {
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
     dragRef.current = {
       pointerId: event.pointerId,
       lastPointer: pointerAngle(event),
@@ -139,6 +159,11 @@ export function TitleRing({ projects, index, onChange }: Props) {
   const onPointerMove = (event: React.PointerEvent) => {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
+    if (event.buttons === 0) {
+      dragRef.current = null;
+      setDragging(false);
+      return;
+    }
     const el = stageRef.current;
     if (!el) return;
     const travel = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
@@ -179,8 +204,12 @@ export function TitleRing({ projects, index, onChange }: Props) {
     if (!drag || drag.pointerId !== event.pointerId) return;
     dragRef.current = null;
     setDragging(false);
-    if (!drag.moved) return;
-    suppressClick.current = true;
+    releaseClickSuppression(suppressClick);
+    if (!drag.moved) {
+      const picked = titleIndexAt(event.clientX, event.clientY, stageRef.current);
+      if (picked != null) onChangeRef.current(picked);
+      return;
+    }
     const snapped = indexFromAngle(angleRef.current, count);
     const target = nearestAngle(angleRef.current, -snapped * step);
     animateTo(target);
@@ -200,7 +229,15 @@ export function TitleRing({ projects, index, onChange }: Props) {
     if (!direction && event.key !== "Home" && event.key !== "End") return;
     event.preventDefault();
     const next =
-      event.key === "Home" ? 0 : event.key === "End" ? count - 1 : mod(index + direction, count);
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? count - 1
+          : index == null
+            ? direction > 0
+              ? 0
+              : count - 1
+            : mod(index + direction, count);
     onChange(next);
     requestAnimationFrame(() => {
       const buttons = stageRef.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]');
@@ -208,9 +245,9 @@ export function TitleRing({ projects, index, onChange }: Props) {
     });
   };
 
-  const cx = box.w / 2;
-  const cy = box.h * CENTER_Y;
-  const radius = Math.max(108, Math.min(box.w, box.h) * 0.28);
+  const cx = (box?.w ?? 0) / 2;
+  const cy = (box?.h ?? 0) * CENTER_Y;
+  const radius = box ? Math.max(80, Math.min(box.w, box.h) * 0.28) : 0;
 
   return (
     <div
@@ -226,6 +263,8 @@ export function TitleRing({ projects, index, onChange }: Props) {
       onPointerCancel={finishDrag}
       onKeyDown={onKeyDown}
     >
+      {box ? (
+      <>
       <svg
         className="ring-stroke"
         aria-hidden="true"
@@ -248,7 +287,7 @@ export function TitleRing({ projects, index, onChange }: Props) {
       {projects.map((project, i) => {
         const display = i * step + angle;
         const distance = angularDistance(display, 0);
-        const proximity = Math.max(0, 1 - distance / 72);
+        const proximity = index == null && !dragging ? 0 : Math.max(0, 1 - distance / 72);
         const point = titlePoint(display, radius + 40 + proximity * 16);
         const active = i === index && distance < 50;
         return (
@@ -257,7 +296,7 @@ export function TitleRing({ projects, index, onChange }: Props) {
             type="button"
             role="radio"
             aria-checked={i === index}
-            tabIndex={i === index ? 0 : -1}
+            tabIndex={index == null ? (i === 0 ? 0 : -1) : i === index ? 0 : -1}
             className="ring-title"
             data-active={i === index ? "true" : "false"}
             style={{
@@ -271,10 +310,7 @@ export function TitleRing({ projects, index, onChange }: Props) {
               zIndex: active ? 2 : 1,
             }}
             onClick={() => {
-              if (suppressClick.current) {
-                suppressClick.current = false;
-                return;
-              }
+              if (suppressClick.current) return;
               onChange(i);
             }}
           >
@@ -282,6 +318,8 @@ export function TitleRing({ projects, index, onChange }: Props) {
           </button>
         );
       })}
+      </>
+      ) : null}
     </div>
   );
 }
