@@ -17,6 +17,7 @@
   var holdRaf = 0;
   var holdStart = 0;
   var swallowClick = false;
+  var suppressReleaseClick = false;
 
   function cleanPath(path) {
     var value = path || "/";
@@ -67,9 +68,17 @@
     stack.classList.remove("is-holding");
   }
 
-  function armClickSwallow() {
+  function releasePointer() {
+    if (holding) {
+      holding = false;
+      cancelAnimationFrame(holdRaf);
+      stack.classList.remove("is-holding");
+      if (!stack.classList.contains("is-open")) stack.style.setProperty("--tear", "0");
+    }
+    if (!suppressReleaseClick) return;
+    suppressReleaseClick = false;
     swallowClick = true;
-    setTimeout(function () { swallowClick = false; }, 500);
+    setTimeout(function () { swallowClick = false; }, 0);
   }
 
   function syncSheets(open) {
@@ -184,7 +193,7 @@
       stack.style.setProperty("--tear", progress.toFixed(3));
       if (progress >= 1) {
         holding = false;
-        armClickSwallow();
+        suppressReleaseClick = true;
         apply({ view: "project", index: index }, { push: true, focus: true });
         return;
       }
@@ -193,16 +202,8 @@
     holdRaf = requestAnimationFrame(tick);
   });
 
-  function endHold() {
-    if (!holding) return;
-    holding = false;
-    cancelAnimationFrame(holdRaf);
-    stack.classList.remove("is-holding");
-    if (!stack.classList.contains("is-open")) stack.style.setProperty("--tear", "0");
-  }
-
-  seam.addEventListener("pointerup", endHold);
-  seam.addEventListener("pointercancel", endHold);
+  document.addEventListener("pointerup", releasePointer);
+  document.addEventListener("pointercancel", releasePointer);
   seam.addEventListener("contextmenu", function (event) { event.preventDefault(); });
 
   seam.addEventListener("click", function () {
