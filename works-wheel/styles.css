@@ -504,10 +504,14 @@ html.wheel-on .stack {
 }
 
 @media print {
+  html,
   body {
-    display: block;
     overflow: visible;
     height: auto;
+  }
+
+  body {
+    display: block;
   }
 
   .stage,

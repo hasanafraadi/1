@@ -26,6 +26,7 @@
   let dragging = false;
   let pointerMoved = 0;
   let dragPointer = null;
+  let dragCaptured = false;
   let wheelAccum = 0;
   let programmatic = false;
   let scrollGen = 0;
@@ -122,6 +123,7 @@
     if (!wheelOn() || event.button !== 0) return;
     dragging = true;
     pointerMoved = 0;
+    dragCaptured = false;
     dragPointer = event.pointerId;
     stage.dataset.startY = String(event.clientY);
     stage.dataset.startTarget = String(target);
@@ -129,15 +131,31 @@
 
   window.addEventListener("pointermove", function (event) {
     if (!dragging || event.pointerId !== dragPointer) return;
+    if (event.buttons === 0) {
+      endDrag(event);
+      return;
+    }
     const dy = event.clientY - Number(stage.dataset.startY);
     pointerMoved = Math.max(pointerMoved, Math.abs(dy));
     if (pointerMoved <= 6) return;
+    if (!dragCaptured) {
+      try {
+        stage.setPointerCapture(event.pointerId);
+        dragCaptured = true;
+      } catch (error) {
+        dragCaptured = false;
+      }
+    }
     stage.classList.add("is-dragging");
     target = Number(stage.dataset.startTarget) - dy / 180;
   });
 
   window.addEventListener("pointerup", endDrag);
   window.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("lostpointercapture", endDrag);
+  window.addEventListener("blur", function () {
+    endDrag();
+  });
 
   stack.addEventListener(
     "scroll",
@@ -184,11 +202,22 @@
   }
 
   function endDrag(event) {
-    if (!dragging || (event && event.pointerId !== dragPointer)) return;
+    if (!dragging) return;
+    if (event && event.pointerId != null && event.pointerId !== dragPointer) return;
+    const pointerId = dragPointer;
+    const moved = pointerMoved;
     dragging = false;
     dragPointer = null;
     stage.classList.remove("is-dragging");
-    if (pointerMoved > 6) target = Math.round(target);
+    if (dragCaptured && pointerId != null && stage.hasPointerCapture(pointerId)) {
+      try {
+        stage.releasePointerCapture(pointerId);
+      } catch (error) {
+        // The pointer may already have been released.
+      }
+    }
+    dragCaptured = false;
+    if (moved > 6) target = Math.round(target);
     window.setTimeout(function () {
       pointerMoved = 0;
     }, 0);
@@ -210,6 +239,15 @@
     return best;
   }
 
+  let scrollWatcher = null;
+
+  function clearScrollWatcher() {
+    if (!scrollWatcher) return;
+    stack.removeEventListener("scrollend", scrollWatcher);
+    window.clearTimeout(scrollWatcher.timer);
+    scrollWatcher = null;
+  }
+
   function scrollCard(card, behavior) {
     const root = stack.getBoundingClientRect();
     const box = card.getBoundingClientRect();
@@ -217,18 +255,35 @@
     const top = Math.max(0, stack.scrollTop + delta);
     const gen = ++scrollGen;
     programmatic = true;
+    clearScrollWatcher();
     stack.scrollTo({ top: top, behavior: behavior });
-    const finish = function () {
-      if (gen !== scrollGen) return;
-      programmatic = false;
-      if (!wheelOn()) applyActive(nearestCard(), live.textContent.length > 0);
+
+    const arrived = function () {
+      return Math.abs(stack.scrollTop - top) <= 2;
     };
-    if (behavior === "smooth") {
-      stack.addEventListener("scrollend", finish, { once: true });
-      window.setTimeout(finish, 900);
-    } else {
-      finish();
+    const release = function () {
+      if (gen !== scrollGen || !arrived()) return false;
+      programmatic = false;
+      clearScrollWatcher();
+      return true;
+    };
+
+    if (behavior !== "smooth") {
+      programmatic = false;
+      return;
     }
+
+    const onEnd = function () {
+      release();
+    };
+    scrollWatcher = onEnd;
+    stack.addEventListener("scrollend", onEnd);
+    onEnd.timer = window.setTimeout(function () {
+      if (gen !== scrollGen) return;
+      if (!arrived()) stack.scrollTo({ top: top, behavior: "auto" });
+      programmatic = false;
+      clearScrollWatcher();
+    }, 1000);
   }
 
   function step(direction) {
