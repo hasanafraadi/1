@@ -152,7 +152,11 @@
 
   window.addEventListener("pointerup", endDrag);
   window.addEventListener("pointercancel", endDrag);
-  stage.addEventListener("lostpointercapture", endDrag);
+  stage.addEventListener("lostpointercapture", function (event) {
+    if (event.target !== stage) return;
+    if (stage.hasPointerCapture(event.pointerId)) return;
+    endDrag(event);
+  });
   window.addEventListener("blur", function () {
     endDrag();
   });
