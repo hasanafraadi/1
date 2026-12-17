@@ -258,8 +258,25 @@ function ScenePage({ onLost }) {
 
     let scrollToken = 0;
     let detachInterrupt = () => {};
+    let interruptJump = () => {};
+    let lastWheelAt = 0;
+    let lastTouchAt = 0;
+    const SAME_GESTURE_MS = 160;
+    const noteWheel = () => {
+      const previous = lastWheelAt;
+      lastWheelAt = performance.now();
+      if (lastWheelAt - previous < SAME_GESTURE_MS) return;
+      interruptJump();
+    };
+    const noteTouch = () => {
+      const previous = lastTouchAt;
+      lastTouchAt = performance.now();
+      if (lastTouchAt - previous < SAME_GESTURE_MS) return;
+      interruptJump();
+    };
     const jumpTo = (id, behavior) => {
       detachInterrupt();
+      interruptJump = () => {};
       const token = ++scrollToken;
       const target = chapters.find((item) => item.id === id) ?? chapters[0];
       const top = target.at * scrollMax();
@@ -279,18 +296,17 @@ function ScenePage({ onLost }) {
         scrollToken += 1;
         lockRef.current = null;
         detachInterrupt();
+        interruptJump = () => {};
+        syncHash(chapterFor(readProgress()).id);
       };
+      interruptJump = stopForUser;
       const onKey = (event) => {
         if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
           stopForUser();
         }
       };
-      window.addEventListener("wheel", stopForUser, { passive: true });
-      window.addEventListener("touchmove", stopForUser, { passive: true });
       window.addEventListener("keydown", onKey);
       detachInterrupt = () => {
-        window.removeEventListener("wheel", stopForUser);
-        window.removeEventListener("touchmove", stopForUser);
         window.removeEventListener("keydown", onKey);
         detachInterrupt = () => {};
       };
@@ -298,7 +314,8 @@ function ScenePage({ onLost }) {
       const duration = Math.min(900, 280 + Math.abs(delta) * 0.12);
       const step = (now) => {
         if (token !== scrollToken) return;
-        if (Math.abs(window.scrollY - expected) > 1) {
+        const coasting = now - lastWheelAt < SAME_GESTURE_MS || now - lastTouchAt < SAME_GESTURE_MS;
+        if (!coasting && Math.abs(window.scrollY - expected) > 1) {
           stopForUser();
           return;
         }
@@ -307,7 +324,10 @@ function ScenePage({ onLost }) {
         window.scrollTo(0, start + delta * eased);
         expected = window.scrollY;
         if (t < 1) requestAnimationFrame(step);
-        else detachInterrupt();
+        else {
+          detachInterrupt();
+          interruptJump = () => {};
+        }
       };
       requestAnimationFrame(step);
     };
@@ -324,6 +344,8 @@ function ScenePage({ onLost }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     window.addEventListener("popstate", onPop);
+    window.addEventListener("wheel", noteWheel, { passive: true });
+    window.addEventListener("touchmove", noteTouch, { passive: true });
 
     const onClick = (event) => {
       const link = event.target.closest("a[href^='#']");
@@ -358,6 +380,8 @@ function ScenePage({ onLost }) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("popstate", onPop);
+      window.removeEventListener("wheel", noteWheel);
+      window.removeEventListener("touchmove", noteTouch);
       document.removeEventListener("click", onClick);
       scene?.dispose();
       scene = null;
