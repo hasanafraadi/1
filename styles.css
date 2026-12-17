@@ -37,13 +37,13 @@
 html,
 body {
   height: 100%;
+  overflow: hidden;
 }
 
 body {
   margin: 0;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   background: var(--ground);
   color: var(--ink);
   font-family: var(--sans);

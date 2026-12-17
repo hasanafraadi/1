@@ -25,8 +25,10 @@
   let committed = -1;
   let dragging = false;
   let pointerMoved = 0;
+  let dragPointer = null;
   let wheelAccum = 0;
   let programmatic = false;
+  let scrollGen = 0;
   let loopOn = false;
 
   const spokes = projects.map((project, i) => {
@@ -45,6 +47,7 @@
     const link = document.createElement("a");
     link.className = "open";
     link.href = "?work=" + project.slug;
+    link.tabIndex = -1;
     link.append("Open this work ");
     const path = document.createElement("span");
     path.className = "path";
@@ -59,7 +62,7 @@
     });
     bindLink(link, i);
     wheel.append(spoke);
-    return { spoke: spoke, title: title };
+    return { spoke: spoke, title: title, link: link };
   });
 
   railLinks.forEach((link, i) => bindLink(link, i));
@@ -83,7 +86,14 @@
     function (event) {
       if (!wheelOn() || note.open || event.ctrlKey) return;
       event.preventDefault();
-      wheelAccum += event.deltaY;
+      const pixels = wheelPixels(event);
+      if (event.deltaMode === 1 || event.deltaMode === 2) {
+        if (pixels === 0) return;
+        step(Math.sign(pixels));
+        wheelAccum = 0;
+        return;
+      }
+      wheelAccum += pixels;
       if (Math.abs(wheelAccum) < 48) return;
       step(Math.sign(wheelAccum));
       wheelAccum = 0;
@@ -112,36 +122,30 @@
     if (!wheelOn() || event.button !== 0) return;
     dragging = true;
     pointerMoved = 0;
-    stage.classList.add("is-dragging");
+    dragPointer = event.pointerId;
     stage.dataset.startY = String(event.clientY);
     stage.dataset.startTarget = String(target);
-    stage.setPointerCapture(event.pointerId);
   });
 
-  stage.addEventListener("pointermove", function (event) {
-    if (!dragging) return;
+  window.addEventListener("pointermove", function (event) {
+    if (!dragging || event.pointerId !== dragPointer) return;
     const dy = event.clientY - Number(stage.dataset.startY);
     pointerMoved = Math.max(pointerMoved, Math.abs(dy));
+    if (pointerMoved <= 6) return;
+    stage.classList.add("is-dragging");
     target = Number(stage.dataset.startTarget) - dy / 180;
   });
 
-  stage.addEventListener("pointerup", endDrag);
-  stage.addEventListener("pointercancel", endDrag);
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
 
-  stack.addEventListener("scrollend", function () {
-    programmatic = false;
-  });
-
-  const observer = new IntersectionObserver(
-    function (entries) {
+  stack.addEventListener(
+    "scroll",
+    function () {
       if (wheelOn() || programmatic) return;
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting || entry.intersectionRatio < 0.6) return;
-        const i = projects.findIndex((project) => project.card === entry.target);
-        if (i >= 0) applyActive(i, true);
-      });
+      applyActive(nearestCard(), true);
     },
-    { root: stack, threshold: [0.6, 0.75] }
+    { passive: true }
   );
 
   function bindLink(link, i) {
@@ -162,6 +166,12 @@
     return !motion.matches && !narrow.matches;
   }
 
+  function wheelPixels(event) {
+    if (event.deltaMode === 1) return event.deltaY * 16;
+    if (event.deltaMode === 2) return event.deltaY * window.innerHeight;
+    return event.deltaY;
+  }
+
   function mod(value) {
     return ((value % n) + n) % n;
   }
@@ -173,14 +183,52 @@
     return delta;
   }
 
-  function endDrag() {
-    if (!dragging) return;
+  function endDrag(event) {
+    if (!dragging || (event && event.pointerId !== dragPointer)) return;
     dragging = false;
+    dragPointer = null;
     stage.classList.remove("is-dragging");
-    target = Math.round(target);
+    if (pointerMoved > 6) target = Math.round(target);
     window.setTimeout(function () {
       pointerMoved = 0;
     }, 0);
+  }
+
+  function nearestCard() {
+    const root = stack.getBoundingClientRect();
+    const mid = root.top + root.height / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    projects.forEach(function (project, i) {
+      const box = project.card.getBoundingClientRect();
+      const dist = Math.abs(box.top + box.height / 2 - mid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    return best;
+  }
+
+  function scrollCard(card, behavior) {
+    const root = stack.getBoundingClientRect();
+    const box = card.getBoundingClientRect();
+    const delta = box.top - root.top - (stack.clientHeight - box.height) / 2;
+    const top = Math.max(0, stack.scrollTop + delta);
+    const gen = ++scrollGen;
+    programmatic = true;
+    stack.scrollTo({ top: top, behavior: behavior });
+    const finish = function () {
+      if (gen !== scrollGen) return;
+      programmatic = false;
+      if (!wheelOn()) applyActive(nearestCard(), live.textContent.length > 0);
+    };
+    if (behavior === "smooth") {
+      stack.addEventListener("scrollend", finish, { once: true });
+      window.setTimeout(finish, 900);
+    } else {
+      finish();
+    }
   }
 
   function step(direction) {
@@ -193,13 +241,18 @@
       target = target + wrapDelta(i, target);
       return;
     }
-    const card = projects[i].card;
     applyActive(i, true);
-    programmatic = true;
-    card.scrollIntoView({ block: "center", behavior: motion.matches ? "auto" : "smooth" });
-    window.setTimeout(function () {
-      programmatic = false;
-    }, 900);
+    scrollCard(projects[i].card, motion.matches ? "auto" : "smooth");
+  }
+
+  function writeUrl(slug) {
+    const nextUrl = "?work=" + slug;
+    if (window.location.search === nextUrl) return;
+    try {
+      history.replaceState({ work: slug }, "", nextUrl);
+    } catch (error) {
+      // file:// pages cannot update the query string.
+    }
   }
 
   function applyActive(i, announce) {
@@ -216,10 +269,7 @@
     projects.forEach((item, itemIndex) => {
       item.card.classList.toggle("is-active", itemIndex === activeIndex);
     });
-    const nextUrl = "?work=" + project.slug;
-    if (window.location.search !== nextUrl) {
-      history.replaceState({ work: project.slug }, "", nextUrl);
-    }
+    writeUrl(project.slug);
     if (announce && live.textContent.indexOf(project.title) !== 0) {
       live.textContent =
         project.title + ". " + project.discipline + ". Project " + (activeIndex + 1) + " of " + n + ".";
@@ -261,6 +311,7 @@
       entry.spoke.classList.toggle("is-front", isFront);
       entry.spoke.toggleAttribute("data-front", isFront);
       entry.spoke.setAttribute("aria-hidden", isFront ? "false" : "true");
+      entry.link.tabIndex = isFront ? 0 : -1;
       entry.title.style.fontSize = 20 + 72 * emphasis + "px";
     });
 
@@ -280,11 +331,7 @@
       committed = -1;
       return;
     }
-    programmatic = true;
-    projects[activeIndex].card.scrollIntoView({ block: "center", behavior: "auto" });
-    window.setTimeout(function () {
-      programmatic = false;
-    }, 400);
+    scrollCard(projects[activeIndex].card, "auto");
   }
 
   function boot() {
@@ -299,12 +346,6 @@
     applyActive(fromUrl, false);
     committed = fromUrl;
     syncMode();
-    window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(function () {
-        programmatic = false;
-        projects.forEach((project) => observer.observe(project.card));
-      });
-    });
     startLoop();
   }
 
